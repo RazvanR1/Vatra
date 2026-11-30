@@ -231,3 +231,7 @@ configuration:
       num_ctx:
         name: Tamaño del contexto
         description: Mantenlo igual que en tu integración de Ollama en HA para que el modelo no se vuelva a cargar.
+
+      agents_pause_minutes:
+        name: "Pausar agentes durante una conversación (min)"
+        description: "Los agentes en segundo plano esperan este tiempo tras tu última pregunta a Jarvis, para no sacar la conversación de la caché de prompts del servidor de IA. 0 = sin espera."

@@ -29,3 +29,13 @@ def test_oldest_change_first_so_only_the_tail_differs():
     states["switch.pump"] = _st("off", "2026-11-22T21:00:00+00:00", "Pump")
     second = _assistant(states).house_context().splitlines()
     assert second[:2] == [first[0], first[2]] and second[2].startswith("switch.pump")
+
+
+def test_diagnostic_and_hidden_entities_stay_out_of_the_prompt():
+    states = {"light.hall": _st("off", "2026-11-01T10:00:00+00:00", "Hall"),
+              "sensor.hall_signal": {**_st("-60", "2026-11-01T10:00:00+00:00", "Signal"),
+                                     "attributes": {"friendly_name": "Signal", "device_class": "temperature"}}}
+    a = _assistant(states)
+    assert "sensor.hall_signal" in a.house_context()
+    a.context = SimpleNamespace(secondary={"sensor.hall_signal"})
+    assert "sensor.hall_signal" not in a.house_context() and "light.hall" in a.house_context()

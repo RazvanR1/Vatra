@@ -92,6 +92,7 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
             "findings": list(getattr(brain, "findings", {}).values()),
             "language": i18n.lang(),
             "languages": i18n.languages(),
+            "jarvis_prompt_chars": getattr(getattr(brain, "assistant", None), "last_prompt_chars", 0),
             "habits": {"mode": getattr(brain, "habit_mode", "notify"),
                        "machine": [ha.name(e) for e in getattr(getattr(brain, "miner", None), "machine_skipped", [])][:20],
                        "ignored": len(brain.store.get("habit_ignore", [])) if store else 0},

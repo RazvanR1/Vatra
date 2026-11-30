@@ -47,6 +47,7 @@ class HomeContext:
         self.entity_platform: dict[str, str] = {}
         self.device_name: dict[str, str] = {}
         self.ignored: set[str] = set()
+        self.secondary: set[str] = set()   # diagnostic / config / hidden entities
 
     # ---------- registru ----------
     async def refresh(self) -> None:
@@ -66,6 +67,8 @@ class HomeContext:
     def load(self, entries: list[dict], devices: list[dict] | None = None) -> None:
         self.entity_device.clear()
         self.entity_platform.clear()
+        self.secondary = {e["entity_id"] for e in entries
+                          if e.get("entity_id") and (e.get("entity_category") or e.get("hidden_by") or e.get("hidden"))}
         self.device_entities = defaultdict(list)
         for e in entries:
             eid, dev = e.get("entity_id"), e.get("device_id")

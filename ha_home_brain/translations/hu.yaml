@@ -231,6 +231,9 @@ configuration:
       num_ctx:
         name: Kontextusméret
         description: Tartsd ugyanazon az értéken, mint a HA-beli Ollama integrációd, hogy a modellt ne kelljen újratölteni.
+      agents_pause_minutes:
+        name: "Ügynökök szüneteltetése beszélgetés közben (perc)"
+        description: "A háttérügynökök ennyit várnak a Jarvisnak feltett utolsó kérdésed után, hogy ne szorítsák ki a beszélgetést az AI-szerver prompt-gyorsítótárából. 0 = nincs várakozás."
       extra_body:
         name: További kérésmezők (JSON)
         description: 'Csak OpenAI-kompatibilis típusnál. Minden kéréssel elküldve, pl. {"chat_template_kwargs": {"enable_thinking": false}}, hogy egy gondolkodó modell (Qwen3) gondolkodás nélkül válaszoljon.'

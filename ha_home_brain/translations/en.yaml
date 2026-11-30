@@ -231,6 +231,9 @@ configuration:
       num_ctx:
         name: Context size
         description: Keep it equal to your Ollama integration in HA so the model is not reloaded.
+      agents_pause_minutes:
+        name: "Pause agents during a conversation (min)"
+        description: "Background agents wait this long after your last question to Jarvis, so they don't push the conversation out of the AI server's prompt cache. 0 = never wait."
       extra_body:
         name: Extra request fields (JSON)
         description: 'Only for the OpenAI-compatible type. Sent with every request, e.g. {"chat_template_kwargs": {"enable_thinking": false}} so a thinking model (Qwen3) answers without thinking first.'

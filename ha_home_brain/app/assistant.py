@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fnmatch
+import time
 import logging
 
 from .i18n import t
@@ -21,6 +22,9 @@ class Assistant:
     def __init__(self, ha, llm, cfg: dict, approvals=None, site: str = "", extra_context=None) -> None:
         self.ha = ha
         self.llm = llm
+        self.context = None        # HomeContext: leaves diagnostic / hidden entities out of the prompt
+        self.last_ask = 0.0        # background agents wait while a conversation is going on
+        self.last_prompt_chars = 0
         self.approvals = approvals
         self.site = site
         self.extra_context = extra_context  # funcție -> text (obiceiuri, alerte, observații)
@@ -38,6 +42,8 @@ class Assistant:
 
     def _relevant(self, eid: str, st: dict) -> bool:
         if any(fnmatch.fnmatch(eid, p) for p in NOISE):
+            return False
+        if self.context is not None and eid in getattr(self.context, "secondary", ()):
             return False
         if st.get("state") in ("unavailable", "unknown"):
             return False
@@ -75,6 +81,7 @@ class Assistant:
     async def ask(self, question: str, history: list[dict] | None = None, voice: bool = False) -> dict:
         if not self.enabled:
             return {"reply": t("jarvis.off"), "actions": []}
+        self.last_ask = time.time()
         ctx = ""
         if self.extra_context:  # changes rarely: before the house state, to stay in the cached prefix
             more = self.extra_context()
@@ -82,6 +89,8 @@ class Assistant:
                 ctx = t("jarvis.observed") + "\n" + more[:1500] + "\n\n"
         ctx += t("jarvis.state") + "\n" + self.house_context()
         system = t("jarvis.prompt", site=self.site or t("agent.default_site"))
+        self.last_prompt_chars = len(system) + len(ctx)
+        log.debug("Jarvis prompt: %d + %d characters", len(system), len(ctx))
         if voice:
             system += "\n\n" + t("jarvis.voice")
         # The house state changes on every question: it goes last, with the question, so the

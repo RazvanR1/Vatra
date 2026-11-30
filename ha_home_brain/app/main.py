@@ -84,6 +84,9 @@ class Brain:
         self.agents.extra_digest = self.digest_lines
         self.assistant = Assistant(self.ha, self.llm, opts.get("assistant", {}), self.approvals,
                                    site, self.brain_summary)
+        self.assistant.context = self.context
+        pause = 60 * float((opts.get("assistant") or {}).get("agents_pause_minutes", 10))
+        self.agents.busy = lambda: time.time() - self.assistant.last_ask < pause
         self.approvals.on("action", self.approvals.handle_action)
         self.approvals.on("undo", self.approvals.handle_undo)
         self.approvals.on("automation", self._decide_habit)

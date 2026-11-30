@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.10.2 – Kinder to local AI servers
+- EN: Background agents wait while you're talking to Jarvis (10 minutes after the last question, `assistant.agents_pause_minutes`), so their different prompts don't push the conversation out of the AI server's prompt cache on servers with few slots. Jarvis's prompt is smaller: diagnostic, configuration and hidden entities are left out of the house state. Thanks @anilv26 for measuring it on Strata (#3).
+- RO: Agenții din fundal așteaptă cât vorbești cu Jarvis (10 minute după ultima întrebare, `assistant.agents_pause_minutes`), ca prompturile lor diferite să nu scoată conversația din cache-ul serverului AI pe serverele cu puține sloturi. Prompt-ul lui Jarvis e mai mic: entitățile de diagnostic, de configurare și cele ascunse nu mai intră în starea casei. Mulțumiri @anilv26 pentru măsurătorile pe Strata (#3).
+
 ## 2.10.1 – Ignore a device
 - EN: **Ignore this device** button on alerts in the panel – for devices that are unplugged most of the time (a sous-vide) or simply glitchy (an Echo). The whole device is ignored at once: no offline or unusual alerts and no clean-up proposals. The list is in Setup, with "Include again". (`guard.ignore` with wildcards still works for advanced setups.) Older invoices are now found in Paperless too. Thanks for the feedback from the community!
 - RO: Buton **Ignoră dispozitivul** la alertele din panou – pentru dispozitive scoase din priză mai tot timpul (un sous-vide) sau pur și simplu capricioase (un Echo). Tot dispozitivul e ignorat deodată: fără alerte de offline sau neobișnuite și fără propuneri de curățenie. Lista e în Configurare, cu „Include din nou”. (`guard.ignore` cu wildcard-uri merge în continuare pentru configurări avansate.) Sunt găsite acum și facturile mai vechi din Paperless. Mulțumiri pentru feedback-ul din comunitate!

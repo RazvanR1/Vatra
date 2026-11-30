@@ -77,6 +77,7 @@ ACTION_DOMAINS = {"light", "switch", "climate", "fan", "humidifier", "media_play
 
 class Agents:
     def __init__(self, ha, store, llm, approvals, notifier, cfg: dict, tz: tzinfo, context=None) -> None:
+        self.busy = lambda: False   # set by the brain: a Jarvis conversation is going on
         self.ha = ha
         self.home = context
         self.extra_digest = None  # callable -> list[str], completat de Brain
@@ -227,6 +228,12 @@ class Agents:
         await asyncio.sleep(300)  # lăsăm importul istoricului și statisticile să se facă întâi
         while True:
             for agent in self.agents:
+                # A conversation with Jarvis is going on: wait, so the agents' different prompts don't
+                # push the conversation out of the AI server's prompt cache (servers with few slots).
+                waited = 0
+                while self.busy() and waited < 1800:
+                    await asyncio.sleep(30)
+                    waited += 30
                 try:
                     await self.run_agent(agent)
                 except Exception:  # noqa: BLE001
