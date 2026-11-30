@@ -86,7 +86,7 @@ class Assistant:
         if self.extra_context:  # changes rarely: before the house state, to stay in the cached prefix
             more = self.extra_context()
             if more:
-                ctx = t("jarvis.observed") + "\n" + more[:1500] + "\n\n"
+                ctx = t("jarvis.observed") + "\n" + more[:2500] + "\n\n"
         ctx += t("jarvis.state") + "\n" + self.house_context()
         system = t("jarvis.prompt", site=self.site or t("agent.default_site"))
         self.last_prompt_chars = len(system) + len(ctx)

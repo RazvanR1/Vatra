@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.1
+- EN: Jarvis gets the cost numbers first in Vatra's notes, so long notes no longer cut them off.
+- RO: Jarvis primește cifrele de cost primele în notițele Vatra, ca să nu mai fie tăiate când notițele sunt lungi.
+
 ## 2.11.0 – Costs, all the way
 - EN: **This month's cost so far and an estimate for the whole month** (electricity from your devices, gas from E·ON's daily average) in the Costs tab and the weekly report, and as sensors for dashboards and automations (*Cost this month*, *Cost estimate this month*, *Electricity price*, *Gas price*). **New invoice notification:** amount, kWh, change per day and per kWh against the previous invoice, and the device that used most. **Jarvis answers cost questions** from the real numbers ("how much did the server cost this month?").
 - RO: **Costul de luna asta până acum și estimarea pe toată luna** (curentul din dispozitive, gazul din media zilnică E·ON) în tabul Costuri și în raportul săptămânal, și ca senzori pentru dashboard și automatizări (*Cost luna asta*, *Estimare cost luna asta*, *Preț curent*, *Preț gaz*). **Notificare la factură nouă:** suma, kWh, diferența pe zi și pe kWh față de factura anterioară și dispozitivul care a consumat cel mai mult. **Jarvis răspunde la întrebări de cost** din cifrele reale („cât m-a costat serverul luna asta?”).

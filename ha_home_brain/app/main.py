@@ -400,6 +400,9 @@ class Brain:
     # ---------- rezumat pentru Jarvis ----------
     def brain_summary(self) -> str:
         lines = []
+        prices = self.costs.summary_line()   # first: it must survive the length limit
+        if prices:
+            lines.append(f"- {prices}")
         active = list(self.notifier.active.values())
         if active:
             groups = self.guard.group(active)
@@ -423,9 +426,6 @@ class Brain:
         lines += [f"- {t('main.habit')}: {h['description']}" for h in self.store.items("habit", ("new", "proposed", "created"), 5)]
         if self.modes.entities:
             lines += [f"- {x}" for x in self.modes.context().splitlines()]
-        prices = self.costs.summary_line()
-        if prices:
-            lines.append(f"- {prices}")
         return "\n".join(lines)
 
     # ---------- bucle ----------
