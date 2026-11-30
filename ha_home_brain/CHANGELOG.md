@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.2
+- EN: New option `assistant.json_mode` (default on). Turn it off if your OpenAI-compatible server skips its prompt cache or fails when `response_format` is set – Vatra also understands plain answers (#3).
+- RO: Opțiune nouă `assistant.json_mode` (implicit pornită). Oprește-o dacă serverul tău compatibil OpenAI nu-și mai folosește cache-ul de prompt sau dă erori când primește `response_format` – Vatra înțelege și răspunsuri simple (#3).
+
 ## 2.11.1
 - EN: Jarvis gets the cost numbers first in Vatra's notes, so long notes no longer cut them off.
 - RO: Jarvis primește cifrele de cost primele în notițele Vatra, ca să nu mai fie tăiate când notițele sunt lungi.

@@ -237,3 +237,7 @@ configuration:
       extra_body:
         name: További kérésmezők (JSON)
         description: 'Csak OpenAI-kompatibilis típusnál. Minden kéréssel elküldve, pl. {"chat_template_kwargs": {"enable_thinking": false}}, hogy egy gondolkodó modell (Qwen3) gondolkodás nélkül válaszoljon.'
+
+      json_mode:
+        name: "JSON válasz kényszerítése"
+        description: "response_format=json_object küldése (OpenAI-kompatibilis szerverek). Kapcsold ki, ha a szervered emiatt nem használja a prompt-gyorsítótárat vagy hibát ad – a Vatra az egyszerű válaszokat is érti."

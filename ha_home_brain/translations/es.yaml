@@ -235,3 +235,6 @@ configuration:
       agents_pause_minutes:
         name: "Pausar agentes durante una conversación (min)"
         description: "Los agentes en segundo plano esperan este tiempo tras tu última pregunta a Jarvis, para no sacar la conversación de la caché de prompts del servidor de IA. 0 = sin espera."
+      json_mode:
+        name: "Forzar respuestas JSON"
+        description: "Envía response_format=json_object (servidores compatibles con OpenAI). Desactívalo si tu servidor deja de usar la caché de prompts o falla con la decodificación guiada – Vatra también entiende respuestas en texto."

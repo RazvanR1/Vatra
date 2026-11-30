@@ -237,3 +237,7 @@ configuration:
       extra_body:
         name: Câmpuri în plus la cerere (JSON)
         description: 'Doar pentru tipul OpenAI-compatibil. Se trimit la fiecare cerere, ex. {"chat_template_kwargs": {"enable_thinking": false}} ca un model care „gândește” (Qwen3) să răspundă direct.'
+
+      json_mode:
+        name: "Forțează răspunsuri JSON"
+        description: "Trimite response_format=json_object (servere compatibile OpenAI). Oprește-l dacă serverul tău nu-și mai folosește cache-ul de prompt sau dă erori cu decodarea ghidată – Vatra înțelege și răspunsuri simple."

@@ -64,7 +64,9 @@ class LLM:
         self.lock = asyncio.Lock()
         self.calls = 0
         self.last_seconds = 0.0
-        self._json_mode = True    # unele servere nu acceptă response_format=json_object
+        # response_format=json_object: off for servers that skip their prompt cache with guided decoding
+        # (Vatra reads prose answers too); some servers don't accept it at all (turned off by itself).
+        self._json_mode = bool(cfg.get("json_mode", True))
         self._temperature = True  # unele modele acceptă doar temperatura implicită
         # câmpuri în plus trimise serverului OpenAI-compatibil, ex.
         # {"chat_template_kwargs": {"enable_thinking": false}} ca să nu „gândească” modelul

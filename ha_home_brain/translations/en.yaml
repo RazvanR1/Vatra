@@ -237,3 +237,7 @@ configuration:
       extra_body:
         name: Extra request fields (JSON)
         description: 'Only for the OpenAI-compatible type. Sent with every request, e.g. {"chat_template_kwargs": {"enable_thinking": false}} so a thinking model (Qwen3) answers without thinking first.'
+
+      json_mode:
+        name: "Force JSON answers"
+        description: "Sends response_format=json_object (OpenAI-compatible servers). Turn it off if your server skips its prompt cache or fails with guided decoding – Vatra also understands plain answers."

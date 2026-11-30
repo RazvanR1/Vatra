@@ -39,3 +39,9 @@ def test_diagnostic_and_hidden_entities_stay_out_of_the_prompt():
     assert "sensor.hall_signal" in a.house_context()
     a.context = SimpleNamespace(secondary={"sensor.hall_signal"})
     assert "sensor.hall_signal" not in a.house_context() and "light.hall" in a.house_context()
+
+
+def test_json_mode_option():
+    from app.llm import LLM
+    assert LLM({"backend": "openai", "openai_url": "http://x/v1"})._json_mode is True
+    assert LLM({"backend": "openai", "openai_url": "http://x/v1", "json_mode": False})._json_mode is False

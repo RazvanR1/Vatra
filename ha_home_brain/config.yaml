@@ -1,5 +1,5 @@
 name: Vatra
-version: "2.11.1"
+version: "2.11.2"
 slug: ha_home_brain
 description: Vatra – the local brain for Home Assistant
 url: https://github.com/RazvanR1/Vatra
@@ -121,6 +121,7 @@ options:
     num_ctx: 8192
     agents_pause_minutes: 10
     extra_body: ""
+    json_mode: true
 schema:
   language: list(auto|en|ro|hu|es)
   log_level: list(debug|info|warning|error)
@@ -224,3 +225,4 @@ schema:
     num_ctx: int(2048,131072)
     agents_pause_minutes: int(0,120)?
     extra_body: str?
+    json_mode: bool?
