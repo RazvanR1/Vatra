@@ -64,6 +64,10 @@ class WeeklyReport:
             lines.append(t("week.vacation", days=f"{stats['vacation_days']:.0f}"))
         if insights:
             lines.append(t("week.top", title=insights[0].get("title", "")))
+        costs = getattr(b, "costs", None)
+        m = getattr(costs, "month", None) or {}
+        if m.get("lei") is not None:
+            lines.append(t("week.cost", lei=f"{m['lei']:.0f}", est=f"{m.get('total_estimate') or m['lei_estimate']:.0f}"))
         modes = getattr(b, "modes", None)
         if modes is not None and modes.entities:
             lines += [modes.line(item) for item in modes.summary(now)]

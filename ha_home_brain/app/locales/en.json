@@ -223,7 +223,20 @@
     "costs.synced": "{n} new invoices read from Paperless.",
     "costs.ctx_el": "electricity price {price} lei/kWh (invoice {supplier}, {start} – {end})",
     "costs.ctx_gas": "gas about {price} lei/m³ (12-month average)",
-    "main.ignored": "{name} is ignored now: no offline or unusual alerts and no clean-up proposals for it."
+    "main.ignored": "{name} is ignored now: no offline or unusual alerts and no clean-up proposals for it.",
+    "costs.ctx_month": "this month so far: electricity {lei} lei ({kwh} kWh measured), whole month estimate ~{est} lei; most: {top}",
+    "costs.ctx_gas_month": "gas this month estimated ~{lei} lei ({m3} m³)",
+    "inv.title": "New invoice: {supplier}",
+    "inv.msg": "{total} lei for {qty} {unit} ({price} lei/{unit}), {start} – {end}.",
+    "inv.day_up": "You used {pct}% more per day than in the previous period.",
+    "inv.day_down": "You used {pct}% less per day than in the previous period.",
+    "inv.price_change": "Price per unit: {pct}%.",
+    "inv.top": "Most of the measured: {name} – {lei} lei ({kwh} kWh).",
+    "week.cost": "Electricity this month so far: {lei} lei; whole month estimate ~{est} lei.",
+    "mqtt.cost_month": "Cost this month",
+    "mqtt.cost_estimate": "Cost estimate this month",
+    "mqtt.price_kwh": "Electricity price",
+    "mqtt.price_gas": "Gas price"
   },
   "panel": {
     "nav.home": "Home",
@@ -412,6 +425,7 @@
     "b.ignore_dev": "Ignore this device",
     "q.ignore_dev": "Ignore {name}? No more offline or unusual alerts and no clean-up proposals for it. You can undo it in Setup.",
     "su.ignored": "Ignored devices",
-    "su.ignored_p": "No offline or unusual alerts and no clean-up proposals for these."
+    "su.ignored_p": "No offline or unusual alerts and no clean-up proposals for these.",
+    "c.estimate": "Estimate for the whole month: {el} electricity + {gas} gas = <b>{total}</b>."
   }
 }

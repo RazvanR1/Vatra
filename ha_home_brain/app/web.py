@@ -290,6 +290,7 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
         data = await brain.costs.period(start, end)
         data["invoices"] = brain.costs.invoices()[:12]
         data["paperless"] = brain.costs.enabled
+        data["month"] = brain.costs.month
         return J(data)
 
     async def costs_sync(_req):

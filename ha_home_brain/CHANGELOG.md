@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.0 – Costs, all the way
+- EN: **This month's cost so far and an estimate for the whole month** (electricity from your devices, gas from E·ON's daily average) in the Costs tab and the weekly report, and as sensors for dashboards and automations (*Cost this month*, *Cost estimate this month*, *Electricity price*, *Gas price*). **New invoice notification:** amount, kWh, change per day and per kWh against the previous invoice, and the device that used most. **Jarvis answers cost questions** from the real numbers ("how much did the server cost this month?").
+- RO: **Costul de luna asta până acum și estimarea pe toată luna** (curentul din dispozitive, gazul din media zilnică E·ON) în tabul Costuri și în raportul săptămânal, și ca senzori pentru dashboard și automatizări (*Cost luna asta*, *Estimare cost luna asta*, *Preț curent*, *Preț gaz*). **Notificare la factură nouă:** suma, kWh, diferența pe zi și pe kWh față de factura anterioară și dispozitivul care a consumat cel mai mult. **Jarvis răspunde la întrebări de cost** din cifrele reale („cât m-a costat serverul luna asta?”).
+
 ## 2.10.2 – Kinder to local AI servers
 - EN: Background agents wait while you're talking to Jarvis (10 minutes after the last question, `assistant.agents_pause_minutes`), so their different prompts don't push the conversation out of the AI server's prompt cache on servers with few slots. Jarvis's prompt is smaller: diagnostic, configuration and hidden entities are left out of the house state. Thanks @anilv26 for measuring it on Strata (#3).
 - RO: Agenții din fundal așteaptă cât vorbești cu Jarvis (10 minute după ultima întrebare, `assistant.agents_pause_minutes`), ca prompturile lor diferite să nu scoată conversația din cache-ul serverului AI pe serverele cu puține sloturi. Prompt-ul lui Jarvis e mai mic: entitățile de diagnostic, de configurare și cele ascunse nu mai intră în starea casei. Mulțumiri @anilv26 pentru măsurătorile pe Strata (#3).

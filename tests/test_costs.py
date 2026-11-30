@@ -86,3 +86,26 @@ def test_period_cost_with_invoice_price_and_coverage():
     # Gas for October only: 63.55 m³ at the average price
     g = c.gas_period(date(2026, 10, 1), date(2026, 10, 31))
     assert g["m3"] == 63.55
+
+
+OLDER = HIDRO.replace("04.07.2026 - 23.10.2026", "01.06.2026 - 30.06.2026").replace("446,00 kWh", "300,00 kWh")
+
+
+def test_compare_new_invoice_with_previous():
+    new = {**parse_invoice_text(HIDRO), "supplier": "Hidroelectrica", "doc_id": 7, "price": round(515.51 / 446, 4)}
+    old = {**parse_invoice_text(OLDER), "supplier": "Hidroelectrica", "doc_id": 6, "price": round(515.51 / 300, 4)}
+    store = Store(invoices={"7": new, "6": old})
+    c = Costs(FakeHA(), SimpleNamespace(enabled=False), store, ZoneInfo("Europe/Bucharest"))
+    cmp = asyncio.run(c.compare(new))
+    # 446 kWh / 112 days vs 300 kWh / 30 days -> much less per day; price per kWh lower
+    assert cmp["day_change"] == round(100 * ((446 / 112) / (300 / 30) - 1))
+    assert cmp["price_change"] < 0 and cmp["top"]["name"] == "AC"
+
+
+def test_month_estimate_scales_to_the_whole_month():
+    store = Store(invoices={"7": {**parse_invoice_text(HIDRO), "supplier": "H", "doc_id": 7, "price": 1.0}})
+    c = Costs(FakeHA(), SimpleNamespace(enabled=False), store, ZoneInfo("Europe/Bucharest"))
+    m = asyncio.run(c.refresh_month())
+    assert m["kwh"] == 150.5 and m["kwh_estimate"] >= 150.5
+    assert m["lei_estimate"] == round(m["kwh_estimate"] * 1.0, 2) or abs(m["lei_estimate"] - m["kwh_estimate"]) < 0.2
+    assert "150.5 kWh" in c.summary_line() or "150.5" in c.summary_line()

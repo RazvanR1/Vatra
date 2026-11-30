@@ -94,11 +94,14 @@ class Brain:
         self.vacation = Vacation(self.ha, self.store, self.persons, self.tz, opts.get("vacation", {}))
         self.cleanup = Cleanup(self.ha, self.store, self.context, self.approvals, opts.get("cleanup", {}))
         self.approvals.on("cleanup", self.cleanup.handle)
+        self.approvals.on("invoice", self._seen)
         self.approvals.undo_handlers["cleanup"] = self.cleanup.undo
         self.weekly = WeeklyReport(self, opts)
         self.modes = ModeWatch(self.ha, self.store, self.notifier, self.tz, opts.get("modes", {}))
         self.ha.on_state_change(self._mode_change)
         self.costs = Costs(self.ha, self.llm, self.store, self.tz, opts.get("costs", {}))
+        self.costs.on_new_invoice = self._new_invoice
+        self._month_at = 0.0
         self.assist = AssistDiscovery(self, self.supervisor)
         self.mqtt = MQTTBridge(self, self.supervisor, os.environ.get("VATRA_VERSION", ""),
                                enabled=bool(opts.get("mqtt_entities", True)))
@@ -187,6 +190,22 @@ class Brain:
                 self.store.set_status("approval", a["id"], "resolved")
         for h in self.store.items("habit", ("new", "proposed"), 500):
             self.store.set_status("habit", h["id"], "rejected")
+
+    async def _seen(self, _item, _decision) -> str:
+        return "OK"
+
+    async def _new_invoice(self, inv: dict, cmp: dict) -> None:
+        """A new invoice in Paperless: amount, kWh, and how it compares with the previous one."""
+        lines = [t("inv.msg", total=f"{inv['total']:.2f}", qty=f"{inv['quantity']:.0f}", unit=inv["unit"],
+                   price=f"{inv['price']:.3f}", start=inv["period_start"], end=inv["period_end"])]
+        if cmp.get("day_change") is not None:
+            lines.append(t("inv.day_up" if cmp["day_change"] > 0 else "inv.day_down", pct=abs(cmp["day_change"])))
+        if cmp.get("price_change"):
+            lines.append(t("inv.price_change", pct=f"{cmp['price_change']:+d}"))
+        if cmp.get("top") and cmp["top"].get("lei") is not None:
+            lines.append(t("inv.top", name=cmp["top"]["name"], lei=f"{cmp['top']['lei']:.2f}", kwh=f"{cmp['top']['kwh']:.0f}"))
+        await self.approvals.ask("invoice", str(inv.get("doc_id")), t("inv.title", supplier=inv["supplier"]),
+                                 " ".join(lines), {"doc_id": inv.get("doc_id")}, buttons=[("seen", "OK")], notify=True)
 
     def ignore_device(self, entity_id: str | None = None, key: str | None = None) -> str:
         """'Ignore this device': no offline / unusual alerts and no clean-up proposals for it."""
@@ -440,6 +459,12 @@ class Brain:
                     await self.costs.sync()
                 except Exception:  # noqa: BLE001
                     log.exception("Invoice sync failed")
+            if time.time() - self._month_at > 1800 and self.ha.connected.is_set():
+                self._month_at = time.time()
+                try:
+                    await self.costs.refresh_month()
+                except Exception:  # noqa: BLE001
+                    log.exception("Month cost failed")
             if self.modes.entities and self.ha.connected.is_set():
                 try:
                     await self.modes.check()

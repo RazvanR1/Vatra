@@ -222,7 +222,20 @@
     "costs.synced": "{n} facturas nuevas leídas de Paperless.",
     "costs.ctx_el": "precio de la luz {price} lei/kWh (factura {supplier}, {start} – {end})",
     "costs.ctx_gas": "gas unos {price} lei/m³ (media de 12 meses)",
-    "main.ignored": "{name} se ignora ahora: sin avisos de desconexión o inusuales y sin propuestas de limpieza."
+    "main.ignored": "{name} se ignora ahora: sin avisos de desconexión o inusuales y sin propuestas de limpieza.",
+    "costs.ctx_month": "este mes hasta ahora: luz {lei} lei ({kwh} kWh medidos), estimación del mes completo ~{est} lei; lo que más: {top}",
+    "costs.ctx_gas_month": "gas este mes estimado ~{lei} lei ({m3} m³)",
+    "inv.title": "Nueva factura: {supplier}",
+    "inv.msg": "{total} lei por {qty} {unit} ({price} lei/{unit}), {start} – {end}.",
+    "inv.day_up": "Consumiste un {pct}% más al día que en el periodo anterior.",
+    "inv.day_down": "Consumiste un {pct}% menos al día que en el periodo anterior.",
+    "inv.price_change": "Precio por unidad: {pct}%.",
+    "inv.top": "Lo que más de lo medido: {name} – {lei} lei ({kwh} kWh).",
+    "week.cost": "Luz este mes hasta ahora: {lei} lei; estimación del mes completo ~{est} lei.",
+    "mqtt.cost_month": "Coste este mes",
+    "mqtt.cost_estimate": "Estimación de coste este mes",
+    "mqtt.price_kwh": "Precio de la luz",
+    "mqtt.price_gas": "Precio del gas"
   },
   "panel": {
     "nav.home": "Inicio",
@@ -411,6 +424,7 @@
     "b.ignore_dev": "Ignorar este dispositivo",
     "q.ignore_dev": "¿Ignorar {name}? No habrá más avisos de desconexión o inusuales ni propuestas de limpieza. Puedes deshacerlo en Configuración.",
     "su.ignored": "Dispositivos ignorados",
-    "su.ignored_p": "Sin avisos de desconexión o inusuales y sin propuestas de limpieza para estos."
+    "su.ignored_p": "Sin avisos de desconexión o inusuales y sin propuestas de limpieza para estos.",
+    "c.estimate": "Estimación del mes completo: {el} luz + {gas} gas = <b>{total}</b>."
   }
 }

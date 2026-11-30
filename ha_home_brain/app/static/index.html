@@ -403,6 +403,9 @@ async function loadCosts(first) {
   let sum = `<div class="stats"><div><div class="stat">${lei(r.lei)}</div><small>${T("c.el_measured", {kwh: r.kwh.toLocaleString(LOCALE())})}</small></div>`;
   if (r.gas) sum += `<div><div class="stat">${lei(r.gas.lei)}</div><small>${T("c.gas_est", {m3: r.gas.m3.toLocaleString(LOCALE())})}</small></div>`;
   sum += `</div>`;
+  const mo = r.month || {};
+  if (mo.month && $("c-from").value.startsWith(mo.month) && mo.lei_estimate != null)
+    sum += `<p>${T("c.estimate", {el: lei(mo.lei_estimate), gas: mo.gas_lei_estimate != null ? lei(mo.gas_lei_estimate) : "—", total: lei(mo.total_estimate ?? mo.lei_estimate)})}</p>`;
   sum += p ? `<small class="muted">${T("c.price_from", {price: num(p.price, 3), supplier: esc(p.supplier), a: fmtD(p.period_start), b: fmtD(p.period_end)})}
       ${p.url ? ` · <a href="${esc(p.url)}" target="_blank">${T("c.open")}</a>` : ""}</small>`
     : `<small class="muted">${T(r.paperless ? "c.no_invoice" : "c.no_paperless")}</small>`;

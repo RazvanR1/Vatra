@@ -130,6 +130,9 @@ class Costs:
         self.url = (cfg.get("paperless_url") or "").rstrip("/")
         self.token = cfg.get("paperless_token") or ""
         self._last_sync = 0.0
+        self.month: dict = {}          # this month so far + estimate, refreshed every 30 min
+        self.on_new_invoice = None     # async callback(invoice, comparison) set by the brain
+        self._fresh: set[str] = set()
 
     @property
     def enabled(self) -> bool:
@@ -142,6 +145,7 @@ class Costs:
             return 0
         self._last_sync = time.time()
         known = self.store.get("invoices", {})
+        self._fresh: set[str] = set()
         new = 0
         params = {"content__icontains": "perioad", "ordering": "-created", "page_size": "100",
                   "fields": "id,title,created,correspondent,content"}
@@ -173,9 +177,23 @@ class Costs:
                             "url": f"{self.url}/documents/{d['id']}/details"})
                 new += 1
             known[str(d["id"])] = inv
+            if inv:
+                self._fresh.add(str(d["id"]))
+        first_run = not self.store.get("invoices_init")
         self.store.set("invoices", known)
+        self.store.set("invoices_init", True)
         if new:
             log.info("Costs: %d new invoices read from Paperless", new)
+        # A new invoice (not the backlog found on the first run): tell the user how it compares.
+        if not first_run and self.on_new_invoice:
+            recent = date.today() - timedelta(days=60)
+            for inv in [v for k, v in known.items() if v and k in self._fresh]:
+                if inv.get("utility") == "electricity" and date.fromisoformat(inv["period_end"]) >= recent:
+                    try:
+                        await self.on_new_invoice(inv, await self.compare(inv))
+                    except Exception:  # noqa: BLE001
+                        log.exception("New invoice notice failed")
+        self._fresh = set()
         return new
 
     async def _ai_parse(self, content: str) -> dict | None:
@@ -269,6 +287,60 @@ class Costs:
         return {"m3": round(m3, 2), "lei": round(m3 * g["price"], 2), "price": g["price"], "supplier": g["supplier"],
                 "months": g["months"][-12:], "invoices": g["invoices"][-12:]}
 
+    async def compare(self, inv: dict) -> dict:
+        """A new invoice next to the previous one of the same utility, and what used most in its period."""
+        same = [i for i in self.invoices() if i.get("utility") == inv.get("utility")
+                and i["period_end"] < inv["period_end"]]
+        prev = same[0] if same else None
+
+        def per_day(i):
+            days = (date.fromisoformat(i["period_end"]) - date.fromisoformat(i["period_start"])).days + 1
+            return i["quantity"] / days if days > 0 else None
+        out = {"per_day": per_day(inv)}
+        if prev:
+            pd_prev = per_day(prev)
+            if pd_prev and out["per_day"]:
+                out["day_change"] = round(100 * (out["per_day"] / pd_prev - 1))
+            if prev.get("price") and inv.get("price"):
+                out["price_change"] = round(100 * (inv["price"] / prev["price"] - 1))
+        period = await self.period(date.fromisoformat(inv["period_start"]), date.fromisoformat(inv["period_end"]))
+        if period["devices"]:
+            top = period["devices"][0]
+            out["top"] = {"name": top["name"], "kwh": top["kwh"], "lei": top["lei"]}
+        return out
+
+    async def refresh_month(self) -> dict:
+        """This month so far and the estimate for the whole month."""
+        now = datetime.now(self.tz)
+        start = now.date().replace(day=1)
+        nxt = date(start.year + (start.month == 12), start.month % 12 + 1, 1)
+        days = (nxt - start).days
+        elapsed = max((now - datetime.combine(start, datetime.min.time(), self.tz)).total_seconds() / 86400, 0.5)
+        p = await self.period(start, now.date())
+        factor = days / elapsed
+        m = {"month": start.isoformat()[:7], "kwh": p["kwh"], "lei": p["lei"],
+             "kwh_estimate": round(p["kwh"] * factor, 1),
+             "lei_estimate": round(p["lei"] * factor, 2) if p["lei"] is not None else None,
+             "price": (p["price"] or {}).get("price"), "top": p["devices"][:5]}
+        g = eon_gas(self.ha.states)
+        if g and g.get("price"):
+            m["gas_price"] = g["price"]
+            key = f"Consum mediu zilnic în {RO_MONTHS[start.month - 1]}"
+            daily = None
+            for e, s in self.ha.states.items():
+                if e.startswith("sensor.eonromania_") and "_arhiva_consum_gaz" in e:
+                    v = str(s.get("attributes", {}).get(key) or "")
+                    mm = re.match(r"\s*([\d.,]+)", v)
+                    if mm:
+                        daily = ro_num(mm.group(1))
+            if daily:
+                m["gas_m3_estimate"] = round(daily * days, 1)
+                m["gas_lei_estimate"] = round(daily * days * g["price"], 2)
+        if m["lei_estimate"] is not None or m.get("gas_lei_estimate"):
+            m["total_estimate"] = round((m["lei_estimate"] or 0) + (m.get("gas_lei_estimate") or 0), 2)
+        self.month = m
+        return m
+
     def summary_line(self) -> str:
         """For Jarvis: the prices Vatra knows."""
         parts = []
@@ -279,4 +351,12 @@ class Costs:
         g = eon_gas(self.ha.states)
         if g and g.get("price"):
             parts.append(t("costs.ctx_gas", price=f"{g['price']:.2f}"))
+        m = self.month
+        if m and m.get("lei") is not None:
+            top = ", ".join(f"{d['name']} {d['lei']:.2f} lei ({d['kwh']:.1f} kWh)"
+                            for d in m.get("top", [])[:5] if d.get("lei") is not None)
+            parts.append(t("costs.ctx_month", lei=f"{m['lei']:.2f}", kwh=f"{m['kwh']:.1f}",
+                           est=f"{m['lei_estimate']:.0f}", top=top or "—"))
+            if m.get("gas_lei_estimate"):
+                parts.append(t("costs.ctx_gas_month", lei=f"{m['gas_lei_estimate']:.0f}", m3=f"{m['gas_m3_estimate']:.0f}"))
         return "; ".join(parts)

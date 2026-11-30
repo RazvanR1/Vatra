@@ -42,6 +42,14 @@ def entity_configs(version: str) -> list[tuple[str, dict]]:
                                        "value_template": "{{ 'ON' if value_json.vacation else 'OFF' }}"}),
         ("sensor", "cleanup", {"name": t("mqtt.cleanup"), "icon": "mdi:broom",
                                "value_template": "{{ value_json.cleanup }}", "state_class": "measurement"}),
+        ("sensor", "cost_month", {"name": t("mqtt.cost_month"), "icon": "mdi:cash", "device_class": "monetary",
+                                  "unit_of_measurement": "RON", "value_template": "{{ value_json.cost_month }}"}),
+        ("sensor", "cost_estimate", {"name": t("mqtt.cost_estimate"), "icon": "mdi:cash-clock", "device_class": "monetary",
+                                     "unit_of_measurement": "RON", "value_template": "{{ value_json.cost_estimate }}"}),
+        ("sensor", "price_kwh", {"name": t("mqtt.price_kwh"), "icon": "mdi:flash", "unit_of_measurement": "RON/kWh",
+                                 "value_template": "{{ value_json.price_kwh }}"}),
+        ("sensor", "price_gas", {"name": t("mqtt.price_gas"), "icon": "mdi:fire", "unit_of_measurement": "RON/m³",
+                                 "value_template": "{{ value_json.price_gas }}"}),
     ]
     out = []
     for comp, key, cfg in items:
@@ -61,6 +69,9 @@ def snapshot(brain) -> tuple[dict, dict]:
              "unusual": len(getattr(brain, "findings", {}) or {}),
              "cleanup": len(getattr(getattr(brain, "cleanup", None), "candidates", []) or []),
              "vacation": bool(getattr(brain, "vacation", None) and brain.vacation.is_active())}
+    m = getattr(getattr(brain, "costs", None), "month", None) or {}
+    state.update({"cost_month": m.get("lei"), "cost_estimate": m.get("total_estimate") or m.get("lei_estimate"),
+                  "price_kwh": m.get("price"), "price_gas": m.get("gas_price")})
     attrs = {"alerts": [{"title": a.title, "message": a.message, "entity": a.key.partition(":")[2],
                          "level": a.level} for a in sorted(active, key=lambda a: a.time, reverse=True)[:20]]}
     return state, attrs

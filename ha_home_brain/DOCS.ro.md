@@ -141,6 +141,11 @@ exact perioada unei facturi – la prețul din **facturile tale reale**:
   (cu convenție de consum, lunile luate separat sunt estimări).
 - **Consumul** vine din dispozitivele din panoul Energie al Home Assistant. Când alegi perioada unei facturi,
   Vatra arată și cât din kWh facturați explică dispozitivele tale măsurate.
+- **Luna asta:** costul de până acum și estimarea pe toată luna (tabul Costuri, raportul săptămânal), și ca senzori
+  pentru dashboard: *Cost luna asta*, *Estimare cost luna asta*, *Preț curent*, *Preț gaz*.
+- **Factură nouă:** când apare o factură nouă de curent în Paperless primești o notificare cu suma, kWh,
+  diferența pe zi și pe kWh față de factura anterioară și dispozitivul care a consumat cel mai mult.
+- **Jarvis** știe toate astea: „cât m-a costat serverul luna asta?”, „cât o să coste luna asta?”.
 
 ## Raport săptămânal
 

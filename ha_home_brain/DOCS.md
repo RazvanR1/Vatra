@@ -144,6 +144,11 @@ period of an invoice – at the price on your **real invoices**:
   12 invoices (with a consumption agreement single months are estimates).
 - **Consumption** comes from the devices in Home Assistant's Energy dashboard. When you pick an invoice's
   period, Vatra also shows how much of the invoiced kWh your measured devices explain.
+- **This month:** cost so far and an estimate for the whole month (Costs tab, weekly report), also as sensors
+  for your dashboards: *Cost this month*, *Cost estimate this month*, *Electricity price*, *Gas price*.
+- **New invoice:** when a new electricity invoice appears in Paperless you get a notification with the amount,
+  kWh, the change per day and per kWh against the previous invoice, and the device that used most.
+- **Jarvis** knows all this: "how much did the server cost this month?", "what will this month cost?".
 
 ## Weekly report
 

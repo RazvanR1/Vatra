@@ -222,7 +222,20 @@
     "costs.synced": "{n} új számla beolvasva a Paperlessből.",
     "costs.ctx_el": "áramár {price} lei/kWh ({supplier} számla, {start} – {end})",
     "costs.ctx_gas": "gáz kb. {price} lei/m³ (12 havi átlag)",
-    "main.ignored": "{name} mostantól figyelmen kívül marad: nincs offline vagy szokatlan riasztás és takarítási javaslat sem."
+    "main.ignored": "{name} mostantól figyelmen kívül marad: nincs offline vagy szokatlan riasztás és takarítási javaslat sem.",
+    "costs.ctx_month": "ebben a hónapban eddig: áram {lei} lei ({kwh} kWh mérve), egész havi becslés ~{est} lei; a legtöbb: {top}",
+    "costs.ctx_gas_month": "gáz ebben a hónapban becslés szerint ~{lei} lei ({m3} m³)",
+    "inv.title": "Új számla: {supplier}",
+    "inv.msg": "{total} lei {qty} {unit} után ({price} lei/{unit}), {start} – {end}.",
+    "inv.day_up": "Naponta {pct}%-kal többet fogyasztottál, mint az előző időszakban.",
+    "inv.day_down": "Naponta {pct}%-kal kevesebbet fogyasztottál, mint az előző időszakban.",
+    "inv.price_change": "Egységár: {pct}%.",
+    "inv.top": "A mértek közül a legtöbb: {name} – {lei} lei ({kwh} kWh).",
+    "week.cost": "Áram ebben a hónapban eddig: {lei} lei; egész havi becslés ~{est} lei.",
+    "mqtt.cost_month": "Havi költség",
+    "mqtt.cost_estimate": "Havi költségbecslés",
+    "mqtt.price_kwh": "Áramár",
+    "mqtt.price_gas": "Gázár"
   },
   "panel": {
     "nav.home": "Kezdőlap",
@@ -411,6 +424,7 @@
     "b.ignore_dev": "Eszköz figyelmen kívül hagyása",
     "q.ignore_dev": "Figyelmen kívül hagyod: {name}? Nem lesz rá több offline vagy szokatlan riasztás, sem takarítási javaslat. A Beállításban visszavonhatod.",
     "su.ignored": "Figyelmen kívül hagyott eszközök",
-    "su.ignored_p": "Ezekre nincs offline vagy szokatlan riasztás és takarítási javaslat."
+    "su.ignored_p": "Ezekre nincs offline vagy szokatlan riasztás és takarítási javaslat.",
+    "c.estimate": "Becslés az egész hónapra: {el} áram + {gas} gáz = <b>{total}</b>."
   }
 }

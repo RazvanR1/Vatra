@@ -223,7 +223,20 @@
     "costs.synced": "{n} facturi noi citite din Paperless.",
     "costs.ctx_el": "preț curent {price} lei/kWh (factura {supplier}, {start} – {end})",
     "costs.ctx_gas": "gaz cam {price} lei/m³ (medie pe 12 luni)",
-    "main.ignored": "{name} e ignorat acum: fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru el."
+    "main.ignored": "{name} e ignorat acum: fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru el.",
+    "costs.ctx_month": "luna asta până acum: curent {lei} lei ({kwh} kWh măsurați), estimare pe toată luna ~{est} lei; cel mai mult: {top}",
+    "costs.ctx_gas_month": "gaz luna asta estimat ~{lei} lei ({m3} m³)",
+    "inv.title": "Factură nouă: {supplier}",
+    "inv.msg": "{total} lei pentru {qty} {unit} ({price} lei/{unit}), {start} – {end}.",
+    "inv.day_up": "Ai consumat cu {pct}% mai mult pe zi decât în perioada anterioară.",
+    "inv.day_down": "Ai consumat cu {pct}% mai puțin pe zi decât în perioada anterioară.",
+    "inv.price_change": "Preț pe unitate: {pct}%.",
+    "inv.top": "Cel mai mult dintre cele măsurate: {name} – {lei} lei ({kwh} kWh).",
+    "week.cost": "Curent luna asta până acum: {lei} lei; estimare pe toată luna ~{est} lei.",
+    "mqtt.cost_month": "Cost luna asta",
+    "mqtt.cost_estimate": "Estimare cost luna asta",
+    "mqtt.price_kwh": "Preț curent",
+    "mqtt.price_gas": "Preț gaz"
   },
   "panel": {
     "nav.home": "Acasă",
@@ -412,6 +425,7 @@
     "b.ignore_dev": "Ignoră dispozitivul",
     "q.ignore_dev": "Ignori {name}? Nu mai primești alerte de offline sau neobișnuite și nici propuneri de curățenie pentru el. Poți reveni din Configurare.",
     "su.ignored": "Dispozitive ignorate",
-    "su.ignored_p": "Fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru acestea."
+    "su.ignored_p": "Fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru acestea.",
+    "c.estimate": "Estimare pentru toată luna: {el} curent + {gas} gaz = <b>{total}</b>."
   }
 }
