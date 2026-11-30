@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.11.3 – Prompt cache, properly
+- EN: Jarvis's request keeps a much longer identical head between questions: devices have fixed positions and measurements come last (a changed value no longer shifts the rest of the list), and the notes and house state come before the conversation history, so a continuing chat is cached too. Docs: `{"strata_prefix": {"tokens": 2000}}` for Strata. Thanks @anilv26 for the detailed analysis (#3).
+- RO: Cererea lui Jarvis păstrează un început identic mult mai lung între întrebări: dispozitivele au poziții fixe, iar măsurătorile vin la final (o valoare schimbată nu mai mută restul listei), iar notițele și starea casei vin înaintea istoricului conversației, ca și o conversație continuată să fie în cache. Documentație: `{"strata_prefix": {"tokens": 2000}}` pentru Strata. Mulțumiri @anilv26 pentru analiza detaliată (#3).
+
 ## 2.11.2
 - EN: New option `assistant.json_mode` (default on). Turn it off if your OpenAI-compatible server skips its prompt cache or fails when `response_format` is set – Vatra also understands plain answers (#3).
 - RO: Opțiune nouă `assistant.json_mode` (implicit pornită). Oprește-o dacă serverul tău compatibil OpenAI nu-și mai folosește cache-ul de prompt sau dă erori când primește `response_format` – Vatra înțelege și răspunsuri simple (#3).

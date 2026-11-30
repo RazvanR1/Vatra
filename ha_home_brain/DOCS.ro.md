@@ -211,6 +211,16 @@ agents:
 
 Paznicul (dispozitive indisponibile, baterii) și Jarvis (chat) funcționează ca înainte.
 
+## Răspunsuri mai rapide cu servere AI locale
+Cererea lui Jarvis e construită ca serverul AI să-și poată refolosi cache-ul de prompt: instrucțiunile, notițele
+Vatra și starea casei vin primele (dispozitivele pe poziții fixe, măsurătorile la final), apoi conversația și
+întrebarea. Între două întrebări diferă doar valorile care s-au schimbat.
+- Serverele care refolosesc orice prefix comun (Ollama, llama.cpp, vLLM) nu au nevoie de nimic.
+- **Strata** reia doar de la un checkpoint păstrat: pune la `assistant.extra_body`
+  `{"strata_prefix": {"tokens": 2000}}` (mulțumiri @anilv26 – 9,7 s → 5,6 s).
+- Dacă serverul tău dă erori sau nu-și folosește cache-ul când primește `response_format`, oprește `assistant.json_mode`.
+- Agenții din fundal așteaptă cât vorbești cu Jarvis (`assistant.agents_pause_minutes`).
+
 ## Securitate
 
 Panoul răspunde doar cererilor venite prin ingress-ul Home Assistant. Datele stau în `/data/brain.db`.

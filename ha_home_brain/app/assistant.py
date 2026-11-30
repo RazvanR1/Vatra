@@ -71,12 +71,26 @@ class Assistant:
             line = f"{eid} | {a.get('friendly_name', eid)} | {st.get('state')}{extra}"
             if size + len(line) > budget:
                 break
-            picked.append((st.get("last_updated") or "", eid, line))
+            picked.append((self._volatile(eid, st), eid, line))
             size += len(line) + 1
-        # Oldest change first: between two questions only the tail of the list differs, so the AI
-        # server can reuse its prompt cache for almost everything (answers in seconds, not 8+ s).
+        # Prompt cache: every entity keeps a fixed position (by entity_id) and the ones whose value
+        # moves all the time (measurements, thermostats) come last. Between two questions the text
+        # only changes where a value changed – the long stable head is reused by the AI server.
         lines = [line for _, _, line in sorted(picked)]
         return "\n".join(lines)
+
+    @staticmethod
+    def _volatile(eid: str, st: dict) -> int:
+        domain = eid.split(".", 1)[0]
+        if domain in ("climate", "weather", "sun", "media_player", "water_heater"):
+            return 1
+        if domain in ("sensor", "number", "input_number"):
+            try:
+                float(st.get("state"))
+                return 1
+            except (TypeError, ValueError):
+                return 0
+        return 0
 
     async def ask(self, question: str, history: list[dict] | None = None, voice: bool = False) -> dict:
         if not self.enabled:
@@ -93,11 +107,12 @@ class Assistant:
         log.debug("Jarvis prompt: %d + %d characters", len(system), len(ctx))
         if voice:
             system += "\n\n" + t("jarvis.voice")
-        # The house state changes on every question: it goes last, with the question, so the
-        # server can reuse its prompt cache for the system prompt and the history.
-        messages = [{"role": "system", "content": system},
+        # Prompt cache: instructions, then Vatra's notes, then the house state (stable part first), all
+        # in the system message; the conversation history and the question come after. In a continuing
+        # chat the whole head stays the same, and only what changed in the house differs.
+        messages = [{"role": "system", "content": system + "\n\n" + ctx},
                     *(history or [])[-6:],
-                    {"role": "user", "content": ctx + "\n\n" + t("jarvis.question") + "\n" + question}]
+                    {"role": "user", "content": question}]
         try:
             data, raw = await self.llm.chat_json(messages, timeout=120)
         except Exception as err:  # noqa: BLE001

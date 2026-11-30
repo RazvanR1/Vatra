@@ -210,6 +210,16 @@ agents:
   quiet_hours: "23-7"  # agents don't run noisy analyses at night
 ```
 
+## Faster answers with local AI servers
+Jarvis's request is built so the AI server can reuse its prompt cache: instructions, Vatra's notes and the
+house state come first (devices in fixed positions, measurements last), the conversation and the question
+after. Between two questions only the values that changed differ.
+- Servers that reuse any common prefix (Ollama, llama.cpp, vLLM) need nothing.
+- **Strata** resumes only from a held checkpoint: set `assistant.extra_body` to
+  `{"strata_prefix": {"tokens": 2000}}` (thanks @anilv26 – 9.7 s → 5.6 s).
+- If your server fails or skips its cache when `response_format` is set, turn off `assistant.json_mode`.
+- Background agents wait while you talk to Jarvis (`assistant.agents_pause_minutes`).
+
 ## Security
 
 The panel only answers requests that come through Home Assistant ingress. Data is stored in `/data/brain.db`.
