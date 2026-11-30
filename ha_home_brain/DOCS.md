@@ -102,7 +102,7 @@ Tapping a notification opens the Vatra panel; if requests are waiting, it opens 
 ## Voice (Assist)
 
 Jarvis can answer by voice through Home Assistant Assist. Install the small **Vatra (voice / Assist)** integration
-from HACS (custom repository `https://github.com/RazvanR1/Vatra`, category Integration), restart Home Assistant,
+from HACS (search for **Vatra**; it's in the default HACS list), restart Home Assistant,
 confirm the discovered **Vatra** in Settings → Devices & services, then choose **Vatra Jarvis** as the conversation
 agent in Settings → Voice assistants. Details and the manual address/code: panel → Setup → Voice (Assist).
 
