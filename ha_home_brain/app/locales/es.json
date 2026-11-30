@@ -221,7 +221,8 @@
     "mode.ctx": "{name}: ahora {state} desde las {since}; hoy: {today}",
     "costs.synced": "{n} facturas nuevas leídas de Paperless.",
     "costs.ctx_el": "precio de la luz {price} lei/kWh (factura {supplier}, {start} – {end})",
-    "costs.ctx_gas": "gas unos {price} lei/m³ (media de 12 meses)"
+    "costs.ctx_gas": "gas unos {price} lei/m³ (media de 12 meses)",
+    "main.ignored": "{name} se ignora ahora: sin avisos de desconexión o inusuales y sin propuestas de limpieza."
   },
   "panel": {
     "nav.home": "Inicio",
@@ -406,6 +407,10 @@
     "c.invoiced": "Facturado",
     "su.costs": "Facturas y costes (opcional)",
     "su.costs_p": "Vatra lee tus facturas de suministros de Paperless-ngx (periodo, kWh, importe) y muestra cuánto costó cada dispositivo en cualquier periodo, a tu precio real. El gas viene de la integración E·ON România, si la tienes.",
-    "c.covered_over": "Tus dispositivos medidos suman {kwh} kWh, más que los {inv} kWh de la factura (~{rest} kWh): algunos son estimaciones o un medidor incluye a otro."
+    "c.covered_over": "Tus dispositivos medidos suman {kwh} kWh, más que los {inv} kWh de la factura (~{rest} kWh): algunos son estimaciones o un medidor incluye a otro.",
+    "b.ignore_dev": "Ignorar este dispositivo",
+    "q.ignore_dev": "¿Ignorar {name}? No habrá más avisos de desconexión o inusuales ni propuestas de limpieza. Puedes deshacerlo en Configuración.",
+    "su.ignored": "Dispositivos ignorados",
+    "su.ignored_p": "Sin avisos de desconexión o inusuales y sin propuestas de limpieza para estos."
   }
 }

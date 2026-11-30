@@ -73,6 +73,7 @@ class Brain:
         self.detector = Detector(self.ha, opts.get("unusual", {}), self.tz, self.persons, self.context)
         self.max_finding_push = int(opts.get("unusual", {}).get("max_push_per_day", 5))
         self.detector.muted = set(self.store.get("muted", []))
+        self.context.ignored = {d["key"] for d in self.store.get("ignored_devices", [])}
         self.detector.dwell_factor = self.store.get("dwell_factor", {})
         self.llm = LLM(opts.get("assistant", {}))
         self.supervisor = Supervisor()
@@ -183,6 +184,37 @@ class Brain:
                 self.store.set_status("approval", a["id"], "resolved")
         for h in self.store.items("habit", ("new", "proposed"), 500):
             self.store.set_status("habit", h["id"], "rejected")
+
+    def ignore_device(self, entity_id: str | None = None, key: str | None = None) -> str:
+        """'Ignore this device': no offline / unusual alerts and no clean-up proposals for it."""
+        if not key and entity_id:
+            key, name = self.context.group_of(entity_id)
+        else:
+            name = next((d["name"] for d in self.store.get("ignored_devices", []) if d["key"] == key), key or "")
+            if key and key.startswith("device:"):
+                name = self.context.device_name.get(key[7:], name)
+        if not key:
+            return "—"
+        items = [d for d in self.store.get("ignored_devices", []) if d["key"] != key] + [{"key": key, "name": name}]
+        self.store.set("ignored_devices", items)
+        self.context.ignored = {d["key"] for d in items}
+        # Forget what is already raised for it.
+        for k in list(self.guard.findings):
+            eid = k.partition(":")[2]
+            if eid and self.context.is_ignored(eid):
+                self.guard.findings.pop(k, None)
+        if key.startswith("device:"):
+            for a in self.approvals.pending():
+                if a.get("kind") == "cleanup" and a["payload"].get("device_id") == key[7:]:
+                    self.store.set_status("approval", a["id"], "resolved")
+        self.store.log("ignore", t("main.ignored", name=name))
+        return t("main.ignored", name=name)
+
+    def unignore_device(self, key: str) -> str:
+        items = [d for d in self.store.get("ignored_devices", []) if d["key"] != key]
+        self.store.set("ignored_devices", items)
+        self.context.ignored = {d["key"] for d in items}
+        return t("web.restored")
 
     async def never_for_entity(self, habit_id: str) -> str:
         """'Don't propose this device again': all its habits go away, now and in the future."""

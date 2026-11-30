@@ -746,3 +746,20 @@ def test_plain_speech_and_jarvis_sees_vatra_state(setup):
     brain.notifier.active["unavailable:light.a"] = Alert("unavailable:light.a", "Device unavailable", "")
     summary = brain.brain_summary()
     assert "1 entități active" in summary or "1 active" in summary
+
+
+async def test_ignore_device_silences_guard_unusual_and_cleanup(setup):
+    fake, brain = setup
+    brain.context.load([{"entity_id": "switch.sous_vide", "device_id": "dev1", "platform": "tuya"},
+                        {"entity_id": "sensor.sous_vide_temp", "device_id": "dev1", "platform": "tuya"}],
+                       [{"id": "dev1", "name": "Sous Vide"}])
+    brain.guard.findings["unavailable:switch.sous_vide"] = object()
+    msg = brain.ignore_device(entity_id="sensor.sous_vide_temp")
+    assert "Sous Vide" in msg
+    assert brain.store.get("ignored_devices") == [{"key": "device:dev1", "name": "Sous Vide"}]
+    assert brain.guard.ignored("switch.sous_vide")                 # sibling entity too
+    assert brain.detector.ignored("sensor.sous_vide_temp", "range")
+    assert "unavailable:switch.sous_vide" not in brain.guard.findings
+    assert not [d for d in brain.cleanup.dead_now() if d["device_id"] == "dev1"]
+    brain.unignore_device("device:dev1")
+    assert not brain.guard.ignored("switch.sous_vide")

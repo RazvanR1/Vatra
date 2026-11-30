@@ -222,7 +222,8 @@
     "costs.ai_prompt": "Citești textul OCR al unei facturi de utilități. Răspunde doar cu JSON: {\"utility\": \"electricity|gas|water|other\", \"period_start\": \"YYYY-MM-DD\", \"period_end\": \"YYYY-MM-DD\", \"quantity\": număr (energia sau volumul facturat în perioadă), \"unit\": \"kWh|m³\", \"total\": număr (valoarea ACESTEI facturi cu TVA, în lei, fără solduri vechi sau penalități)}. Dacă nu e o factură de utilități, răspunde {}.",
     "costs.synced": "{n} facturi noi citite din Paperless.",
     "costs.ctx_el": "preț curent {price} lei/kWh (factura {supplier}, {start} – {end})",
-    "costs.ctx_gas": "gaz cam {price} lei/m³ (medie pe 12 luni)"
+    "costs.ctx_gas": "gaz cam {price} lei/m³ (medie pe 12 luni)",
+    "main.ignored": "{name} e ignorat acum: fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru el."
   },
   "panel": {
     "nav.home": "Acasă",
@@ -407,6 +408,10 @@
     "c.invoiced": "Facturat",
     "su.costs": "Facturi și costuri (opțional)",
     "su.costs_p": "Vatra citește facturile de utilități din Paperless-ngx (perioadă, kWh, sumă) și arată cât a costat fiecare dispozitiv în orice perioadă, la prețul tău real. Gazul vine din integrarea E·ON România, dacă o ai.",
-    "c.covered_over": "Dispozitivele măsurate însumează {kwh} kWh, mai mult decât cei {inv} kWh din factură (cu ~{rest} kWh): unele sunt estimate sau un contor îl include pe altul."
+    "c.covered_over": "Dispozitivele măsurate însumează {kwh} kWh, mai mult decât cei {inv} kWh din factură (cu ~{rest} kWh): unele sunt estimate sau un contor îl include pe altul.",
+    "b.ignore_dev": "Ignoră dispozitivul",
+    "q.ignore_dev": "Ignori {name}? Nu mai primești alerte de offline sau neobișnuite și nici propuneri de curățenie pentru el. Poți reveni din Configurare.",
+    "su.ignored": "Dispozitive ignorate",
+    "su.ignored_p": "Fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru acestea."
   }
 }

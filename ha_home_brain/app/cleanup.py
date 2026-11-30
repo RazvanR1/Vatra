@@ -48,6 +48,8 @@ class Cleanup:
         """Dispozitivele ale căror entități (existente în HA) sunt toate indisponibile acum."""
         out = []
         for dev, eids in self.context.device_entities.items():
+            if f"device:{dev}" in getattr(self.context, "ignored", ()):
+                continue
             present = [e for e in eids if e in self.ha.states and not e.startswith(SKIP_PREFIXES)]
             if any(e.split(".", 1)[0] in SLEEPY for e in present):
                 continue

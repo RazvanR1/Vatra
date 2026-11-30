@@ -117,6 +117,12 @@ Vacation mode turns on by itself when **all people** (`learning.persons`) have b
 **I'm back** turns it off; it goes back to automatic as soon as someone is home. Also available as
 `binary_sensor.vatra_vacation` (MQTT).
 
+## Ignoring a device
+A device that is unplugged most of the time (a sous-vide) or simply glitchy: press **Ignore this device**
+on its alert in the panel. Vatra stops offline and unusual alerts and clean-up proposals for the whole
+device. Ignored devices are listed in Setup, where you can include them again. For patterns, `guard.ignore`
+and `unusual.ignore` accept wildcards, e.g. `"*sous_vide*"`.
+
 ## Mode monitor
 For systems you built yourself – heating with eco / hybrid / gas / boost modes, a heat pump mode, an
 alarm mode. Pick the entities in **Setup → 6** (or `modes.entities`). Vatra only **watches** them, it

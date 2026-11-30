@@ -222,7 +222,8 @@
     "costs.ai_prompt": "You read the OCR text of a utility invoice. Answer only with JSON: {\"utility\": \"electricity|gas|water|other\", \"period_start\": \"YYYY-MM-DD\", \"period_end\": \"YYYY-MM-DD\", \"quantity\": number (energy or volume billed in the period), \"unit\": \"kWh|m³\", \"total\": number (amount of THIS invoice with VAT, in lei, without old balances or penalties)}. If it is not a utility invoice, answer {}.",
     "costs.synced": "{n} new invoices read from Paperless.",
     "costs.ctx_el": "electricity price {price} lei/kWh (invoice {supplier}, {start} – {end})",
-    "costs.ctx_gas": "gas about {price} lei/m³ (12-month average)"
+    "costs.ctx_gas": "gas about {price} lei/m³ (12-month average)",
+    "main.ignored": "{name} is ignored now: no offline or unusual alerts and no clean-up proposals for it."
   },
   "panel": {
     "nav.home": "Home",
@@ -407,6 +408,10 @@
     "c.invoiced": "Invoiced",
     "su.costs": "Invoices and costs (optional)",
     "su.costs_p": "Vatra reads your utility invoices from Paperless-ngx (period, kWh, amount) and shows what each device cost in any period, at your real price. Gas comes from the E·ON România integration, if you have it.",
-    "c.covered_over": "Your measured devices add up to {kwh} kWh, more than the {inv} kWh on the invoice (by ~{rest} kWh): some of them are estimates, or one meter includes another."
+    "c.covered_over": "Your measured devices add up to {kwh} kWh, more than the {inv} kWh on the invoice (by ~{rest} kWh): some of them are estimates, or one meter includes another.",
+    "b.ignore_dev": "Ignore this device",
+    "q.ignore_dev": "Ignore {name}? No more offline or unusual alerts and no clean-up proposals for it. You can undo it in Setup.",
+    "su.ignored": "Ignored devices",
+    "su.ignored_p": "No offline or unusual alerts and no clean-up proposals for these."
   }
 }

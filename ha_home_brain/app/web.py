@@ -264,6 +264,17 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
         return J({"ok": True})
 
     # ---------- obiceiuri ----------
+    async def ignore(req):
+        b = await req.json()
+        return J({"message": brain.ignore_device(entity_id=b.get("entity_id"), key=b.get("key"))})
+
+    async def ignored(_req):
+        return J(brain.store.get("ignored_devices", []))
+
+    async def unignore(req):
+        b = await req.json()
+        return J({"message": brain.unignore_device(b.get("key", ""))})
+
     async def costs(req):
         from datetime import date as _d
         today = _d.today()
@@ -373,6 +384,9 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
     if hasattr(brain, "store"):
         r.add_get("/api/modes", modes)
         r.add_get("/api/costs", costs)
+        r.add_post("/api/ignore", ignore)
+        r.add_get("/api/ignored", ignored)
+        r.add_post("/api/unignore", unignore)
         r.add_post("/api/costs/sync", costs_sync)
         r.add_get("/api/habits", habits)
         r.add_get("/api/habits/ignored", habits_ignored)

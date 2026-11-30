@@ -188,6 +188,7 @@
     <section><h2>7 · <span data-i18n="su.costs"></span></h2><p class="muted" style="margin-top:0" data-i18n="su.costs_p"></p>
       <label class="field"><span>Paperless URL</span><input id="su-pl-url" placeholder="http://192.168.1.200:8010"></label>
       <label class="field"><span>Paperless token</span><input id="su-pl-token" type="password" autocomplete="off"></label></section>
+    <section id="su-ign-s" hidden><h2 data-i18n="su.ignored"></h2><p class="muted" style="margin-top:0" data-i18n="su.ignored_p"></p><div id="su-ign"></div></section>
     <section><div class="row" style="margin:0"><button id="su-save" onclick="saveSetup()" data-i18n="su.save"></button>
       <button class="ghost" onclick="post('api/setup/dismiss').then(()=>{S.needs_setup=false;render();document.querySelector('[data-t=home]').click()})" data-i18n="su.later"></button></div>
       <small class="muted" style="display:block;margin-top:8px" data-i18n="su.advanced"></small></section>
@@ -277,8 +278,9 @@ function render() {
 const groupAlerts = list => {
   const g = new Map();
   list.forEach(a => { const k = a.group || a.key; g.has(k) ? g.get(k).push(a) : g.set(k, [a]); });
-  return [...g.values()].map(items => items.length === 1 ? alertRow(items[0]) :
-    `<details class="item ${esc(items[0].level)}"><summary>${esc(items[0].group_name || items[0].title)} – ${T("alerts.group", {n: items.length})}</summary>${items.map(a => subRow(a, items[0].group_name)).join("")}</details>`);
+  const ign = a => a.entity_id ? `<div class="row"><button class="ghost" data-eid="${esc(a.entity_id)}" data-name="${esc(a.group_name || a.entity_name || a.entity_id)}" onclick="ignoreDev(this)">${T("b.ignore_dev")}</button></div>` : "";
+  return [...g.values()].map(items => items.length === 1 ? alertRow(items[0]).replace(/<\/div>$/, ign(items[0]) + "</div>") :
+    `<details class="item ${esc(items[0].level)}"><summary>${esc(items[0].group_name || items[0].title)} – ${T("alerts.group", {n: items.length})}</summary>${items.map(a => subRow(a, items[0].group_name)).join("")}${ign(items[0])}</details>`);
 };
 // Rând în interiorul unui grup: numele entității fără prefixul dispozitivului.
 const subRow = (a, group) => {
@@ -288,6 +290,12 @@ const subRow = (a, group) => {
 };
 const alertRow = a => `<div class="item ${esc(a.level)}">${esc(a.title)}${a.entity_name && !(a.message||"").includes(a.entity_name) ? `: ${esc(a.entity_name)}` : ""}<small>${esc(a.message)}${a.message ? " · " : ""}${when(a.time)}${a.entity_id ? ` · <a href="/history?entity_id=${encodeURIComponent(a.entity_id)}" target="_top">${esc(a.entity_id)}</a>` : ""}</small></div>`;
 const insRow = i => `<div class="item ${esc(i.severity)}"><span class="chip">${esc(i.agent_name)}</span> ${esc(i.title)}<small>${esc(i.detail)}</small></div>`;
+
+window.ignoreDev = async b => {
+  if (!confirm(T("q.ignore_dev", {name: b.dataset.name}))) return;
+  await post("api/ignore", {entity_id: b.dataset.eid}); refresh();
+};
+window.unignoreDev = key => post("api/unignore", {key}).then(loadSetup);
 
 async function loadApprovals() {
   const r = await get("api/approvals");
@@ -431,6 +439,9 @@ const checks = (id, items, sel, key, label, none) => $(id).innerHTML = items.len
   ${key === "service" ? `<button class="ghost" type="button" onclick="testNotify('${esc(i[key])}')">${T("su.test")}</button>` : ""}</label>`).join("") : empty(T(none));
 async function loadSetup() {
   SU = await get("api/setup");
+  const ig = await get("api/ignored");
+  $("su-ign-s").hidden = !ig.length;
+  $("su-ign").innerHTML = ig.map(d => `<div class="item">${esc(d.name)}<div class="row"><button class="ghost" data-key="${esc(d.key)}" onclick="unignoreDev(this.dataset.key)">${T("b.include")}</button></div></div>`).join("");
   const o = SU.options, a = o.assistant || {}, d = SU.detected;
   $("su-nosave").hidden = SU.can_save;
   const notify = [...d.notify]; o.notify_services.forEach(s => notify.some(n => n.service === s) || notify.push({service: s, name: s.replace("notify.", "")}));

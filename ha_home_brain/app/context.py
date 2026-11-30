@@ -46,6 +46,7 @@ class HomeContext:
         self.device_entities: dict[str, list[str]] = defaultdict(list)
         self.entity_platform: dict[str, str] = {}
         self.device_name: dict[str, str] = {}
+        self.ignored: set[str] = set()
 
     # ---------- registru ----------
     async def refresh(self) -> None:
@@ -76,6 +77,11 @@ class HomeContext:
         if devices is not None:
             self.device_name = {d["id"]: (d.get("name_by_user") or d.get("name") or "")
                                 for d in devices if d.get("id")}
+
+    # "Ignore this device": a sous-vide that is unplugged most of the time, a glitchy Echo…
+    # self.ignored holds group keys: "device:<id>", "platform:<p>", "entity:<eid>"
+    def is_ignored(self, eid: str) -> bool:
+        return bool(self.ignored) and (self.group_of(eid)[0] in self.ignored or f"entity:{eid}" in self.ignored)
 
     def group_of(self, eid: str) -> tuple[str, str]:
         """(cheie, nume) pentru gruparea alertelor: dispozitivul entității, altfel integrarea, altfel ea însăși."""

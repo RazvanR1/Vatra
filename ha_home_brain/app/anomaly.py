@@ -138,6 +138,8 @@ class Detector:
         self.dwell_factor: dict[str, float] = {}  # crescut la fiecare „ignoră”
 
     def ignored(self, eid: str, kind: str) -> bool:
+        if self.context is not None and getattr(self.context, "is_ignored", None) and self.context.is_ignored(eid):
+            return True
         return f"{eid}:{kind}" in self.muted or any(fnmatch.fnmatch(eid, p) for p in self.ignore)
 
     def check(self, recent: list[tuple], now: float | None = None) -> list[Finding]:

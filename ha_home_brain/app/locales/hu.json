@@ -221,7 +221,8 @@
     "mode.ctx": "{name}: most {state}, {since} óta; ma: {today}",
     "costs.synced": "{n} új számla beolvasva a Paperlessből.",
     "costs.ctx_el": "áramár {price} lei/kWh ({supplier} számla, {start} – {end})",
-    "costs.ctx_gas": "gáz kb. {price} lei/m³ (12 havi átlag)"
+    "costs.ctx_gas": "gáz kb. {price} lei/m³ (12 havi átlag)",
+    "main.ignored": "{name} mostantól figyelmen kívül marad: nincs offline vagy szokatlan riasztás és takarítási javaslat sem."
   },
   "panel": {
     "nav.home": "Kezdőlap",
@@ -406,6 +407,10 @@
     "c.invoiced": "Számlázva",
     "su.costs": "Számlák és költségek (opcionális)",
     "su.costs_p": "A Vatra beolvassa a közüzemi számláidat a Paperless-ngx-ből (időszak, kWh, összeg), és megmutatja, mennyibe került az egyes eszközök működése bármely időszakban, a valós áron. A gáz az E·ON România integrációból jön, ha megvan.",
-    "c.covered_over": "A mért eszközeid összesen {kwh} kWh-t mutatnak, többet a számlán szereplő {inv} kWh-nál (~{rest} kWh-val): némelyik becsült, vagy az egyik mérő tartalmazza a másikat."
+    "c.covered_over": "A mért eszközeid összesen {kwh} kWh-t mutatnak, többet a számlán szereplő {inv} kWh-nál (~{rest} kWh-val): némelyik becsült, vagy az egyik mérő tartalmazza a másikat.",
+    "b.ignore_dev": "Eszköz figyelmen kívül hagyása",
+    "q.ignore_dev": "Figyelmen kívül hagyod: {name}? Nem lesz rá több offline vagy szokatlan riasztás, sem takarítási javaslat. A Beállításban visszavonhatod.",
+    "su.ignored": "Figyelmen kívül hagyott eszközök",
+    "su.ignored_p": "Ezekre nincs offline vagy szokatlan riasztás és takarítási javaslat."
   }
 }

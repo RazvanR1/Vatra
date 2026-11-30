@@ -114,6 +114,12 @@ ore (implicit 24) sau când apeși **Pornește modul vacanță** în tab-ul Acas
 **M-am întors** îl oprește; revine la automat imediat ce ajunge cineva acasă. Există și ca
 `binary_sensor.vatra_vacation` (MQTT).
 
+## Ignorarea unui dispozitiv
+Un dispozitiv scos din priză mai tot timpul (un sous-vide) sau pur și simplu capricios: apasă **Ignoră
+dispozitivul** la alerta lui din panou. Vatra oprește alertele de offline și neobișnuite și propunerile de
+curățenie pentru tot dispozitivul. Dispozitivele ignorate apar în Configurare, de unde le poți include din
+nou. Pentru tipare, `guard.ignore` și `unusual.ignore` acceptă wildcard-uri, de ex. `"*sous_vide*"`.
+
 ## Monitor de moduri
 Pentru sistemele făcute de tine – încălzire cu moduri eco / hybrid / gaz / boost, modul unei pompe de
 căldură, al alarmei. Alegi entitățile din **Configurare → 6** (sau `modes.entities`). Vatra doar le

@@ -74,6 +74,8 @@ class Guard:
         return FAULT, ""
 
     def ignored(self, entity_id: str) -> bool:
+        if self.context is not None and getattr(self.context, "is_ignored", None) and self.context.is_ignored(entity_id):
+            return True
         return any(fnmatch.fnmatch(entity_id, p) for p in self.ignore)
 
     def battery_level(self, eid: str, st: dict) -> float | None:
