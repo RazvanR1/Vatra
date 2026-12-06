@@ -1,7 +1,7 @@
 configuration:
   language:
     name: Idioma
-    description: "Idioma de las notificaciones, del panel (por defecto) y de la IA. auto = el mismo que Home Assistant si Vatra tiene ese idioma; si no, inglés. Disponibles: English, Română, Magyar, Español."
+    description: "Idioma de las notificaciones, del panel (por defecto) y de la IA. auto = el mismo que Home Assistant si Vatra tiene ese idioma; si no, inglés. Disponibles: English, Română, Magyar, Español, Italiano."
   log_level:
     name: Nivel de registro
   time_zone:

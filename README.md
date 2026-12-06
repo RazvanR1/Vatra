@@ -40,7 +40,7 @@ Everything runs on your hardware. The AI part (Ollama) is optional and only used
 | 🖥️ **Sidebar panel** | Home, Approvals, Habits, Unusual, Agents, Jarvis, Log (with Undo) and a **Setup guide**: it finds your phones, people and AI server by itself – no YAML needed. |
 | 🧾 **Real costs** | What each device cost in any period (or an invoice's exact period), at the price read from your invoices in Paperless-ngx; gas from the E·ON România integration. |
 | 🎛 **Mode monitor** | Watches the modes of systems you built yourself (heating eco / hybrid / gas, a heat pump, the alarm) without touching them: time in each mode, and an alert when a mode flaps or gets stuck. |
-| 🌍 **Multilingual** | English, Romanian, Hungarian and Spanish. Follows your Home Assistant language automatically; the panel has a language switch. A new language is one file – see [TRANSLATING.md](TRANSLATING.md). |
+| 🌍 **Multilingual** | English, Romanian, Hungarian, Spanish and Italian. Follows your Home Assistant language automatically; the panel has a language switch. A new language is one file – see [TRANSLATING.md](TRANSLATING.md). |
 
 ### Screenshots
 
@@ -151,7 +151,7 @@ The full list with explanations is in the add-on's **Documentation** tab ([DOCS.
 
 ## Current limitations
 
-- Languages: English, Romanian, Hungarian and Spanish. Want another one? It's one file per
+- Languages: English, Romanian, Hungarian, Spanish and Italian. Want another one? It's one file per
   language — see [TRANSLATING.md](TRANSLATING.md). PRs welcome.
 - Small local models can misread data. That is why agents only make observations by default and
   everything that touches a device goes through approval.
