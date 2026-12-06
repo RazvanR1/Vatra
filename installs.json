@@ -435,5 +435,24 @@
    "0bf38c22_ha_home_brain": 1,
    "6cf1ca0d_ha_home_brain": 1
   }
+ },
+ {
+  "date": "2026-12-06",
+  "installs": 76,
+  "versions": {
+   "0.5.1": 2,
+   "2.0.0": 1,
+   "2.11.3": 66,
+   "2.2.0": 1,
+   "2.7.1": 1,
+   "2.8.0": 2,
+   "2.8.1": 1,
+   "2.9.0": 2
+  },
+  "keys": {
+   "b7481d91_ha_home_brain": 74,
+   "0bf38c22_ha_home_brain": 1,
+   "6cf1ca0d_ha_home_brain": 1
+  }
  }
 ]
