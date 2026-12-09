@@ -236,7 +236,19 @@
     "mqtt.cost_month": "Cost luna asta",
     "mqtt.cost_estimate": "Estimare cost luna asta",
     "mqtt.price_kwh": "Preț curent",
-    "mqtt.price_gas": "Preț gaz"
+    "mqtt.price_gas": "Preț gaz",
+    "jarvis.measures": "Măsurători (se schimbă des):",
+    "btn.ignore_dev": "Ignoră dispozitivul",
+    "month.title": "Vatra – {month}",
+    "month.sent": "Raportul lunar pentru {month} a fost trimis.",
+    "month.el": "Curent: {kwh} kWh măsurați, {lei} lei.",
+    "month.vs": "({pct}% față de luna anterioară)",
+    "month.top": "Cel mai mult: {top}.",
+    "month.gas": "Gaz: {m3} m³, ~{lei} lei.",
+    "month.gas_billed": "E·ON a facturat {lei} lei.",
+    "month.total": "Total energie: ~{lei} lei.",
+    "month.alerts": "{n} alerte noi, {fixed} rezolvate.",
+    "month.habits": "{found} obiceiuri găsite, {created} automatizări create."
   },
   "panel": {
     "nav.home": "Acasă",
@@ -426,6 +438,8 @@
     "q.ignore_dev": "Ignori {name}? Nu mai primești alerte de offline sau neobișnuite și nici propuneri de curățenie pentru el. Poți reveni din Configurare.",
     "su.ignored": "Dispozitive ignorate",
     "su.ignored_p": "Fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru acestea.",
-    "c.estimate": "Estimare pentru toată luna: {el} curent + {gas} gaz = <b>{total}</b>."
+    "c.estimate": "Estimare pentru toată luna: {el} curent + {gas} gaz = <b>{total}</b>.",
+    "h.monthly": "Luna trecută",
+    "m.send": "Trimite acum raportul lunar"
   }
 }

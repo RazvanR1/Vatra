@@ -35,6 +35,7 @@ class Alert:
     time: str = field(default_factory=lambda: datetime.now(timezone.utc).isoformat(timespec="seconds"))
     resolved: bool = False
     tier: str = ""          # unusual | anomaly | fault (gol = nespecificat)
+    actions: list | None = None  # notification buttons, kept only when the message goes out alone
 
 
 def in_quiet(spec: str, hour: int) -> bool:
@@ -132,15 +133,17 @@ class Notifier:
             if self.send_resolved:
                 await self.notify(ok.title, message, "info", key=key)
 
-    async def notify(self, title: str, message: str, level: str = "info", key: str | None = None) -> bool:
-        """Mesaj fără butoane, trecut prin politică. Întoarce True dacă a plecat imediat."""
+    async def notify(self, title: str, message: str, level: str = "info", key: str | None = None,
+                     actions: list | None = None) -> bool:
+        """Mesaj trecut prin politică (butoanele rămân doar dacă pleacă singur). True = a plecat imediat."""
+        data = {"actions": actions} if actions else None
         if level == "critical" or self.mode == "all":
-            await self.send(title, message, level, key=key)
+            await self.send(title, message, level, key=key, data=data)
             return True
         if self.mode == "critical_only" or level == "info":
             log.info("Panel only [%s] %s: %s", level, title, message)
             return False
-        self.queue.append(Alert(key=key or title, title=title, message=message, level=level))
+        self.queue.append(Alert(key=key or title, title=title, message=message, level=level, actions=actions))
         await self.flush()
         return False
 
@@ -170,7 +173,7 @@ class Notifier:
         self._spend()
         if len(items) == 1:
             a = items[0]
-            await self.send(a.title, a.message, a.level, key=a.key)
+            await self.send(a.title, a.message, a.level, key=a.key, data={"actions": a.actions} if a.actions else None)
             return
         lines = [f"• {a.title}: {a.message}" for a in items[:5]]
         more = "\n" + t("notify.batch_more", n=len(items) - 5) if len(items) > 5 else ""

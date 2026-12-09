@@ -32,6 +32,7 @@ from .mqtt import MQTTBridge
 from .vacation import QUIET_KINDS, Vacation
 from .costs import Costs
 from .modes import ModeWatch
+from .monthly import MonthlyReport
 from .weekly import WeeklyReport
 from .setup import Supervisor
 from .store import Store
@@ -95,8 +96,10 @@ class Brain:
         self.cleanup = Cleanup(self.ha, self.store, self.context, self.approvals, opts.get("cleanup", {}))
         self.approvals.on("cleanup", self.cleanup.handle)
         self.approvals.on("invoice", self._seen)
+        self.ha.on_event("mobile_app_notification_action", self._notif_action)
         self.approvals.undo_handlers["cleanup"] = self.cleanup.undo
         self.weekly = WeeklyReport(self, opts)
+        self.monthly = MonthlyReport(self, opts)
         self.modes = ModeWatch(self.ha, self.store, self.notifier, self.tz, opts.get("modes", {}))
         self.ha.on_state_change(self._mode_change)
         self.costs = Costs(self.ha, self.llm, self.store, self.tz, opts.get("costs", {}))
@@ -190,6 +193,13 @@ class Brain:
                 self.store.set_status("approval", a["id"], "resolved")
         for h in self.store.items("habit", ("new", "proposed"), 500):
             self.store.set_status("habit", h["id"], "rejected")
+
+    async def _notif_action(self, event: dict) -> None:
+        """'Ignore this device' pressed on a phone notification."""
+        action = (event.get("data") or {}).get("action", "")
+        if action.startswith("VATRA_IGNORE|"):
+            msg = self.ignore_device(key=action.split("|", 1)[1])
+            await self.notifier.send(t("btn.ignore_dev"), msg, "info", key="vatra_ignored")
 
     async def _seen(self, _item, _decision) -> str:
         return "OK"
@@ -507,6 +517,7 @@ async def amain() -> None:
         brain.notifier.run_forever(),
         brain.mqtt.run_forever(),
         brain.weekly.run_forever(),
+        brain.monthly.run_forever(),
     )
 
 

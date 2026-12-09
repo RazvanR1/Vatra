@@ -151,6 +151,11 @@ class Guard:
             out.setdefault(gkey, (label, []))[1].append(a)
         return out
 
+    @staticmethod
+    def ignore_action(gkey: str | None) -> list | None:
+        """'Ignore this device' button on the phone (handled by the brain: VATRA_IGNORE|<group key>)."""
+        return [{"action": f"VATRA_IGNORE|{gkey}", "title": t("btn.ignore_dev")}] if gkey else None
+
     def short_name(self, alert, label: str) -> str:
         """Numele entității fără prefixul dispozitivului („Dishwasher Bosch - Connected” -> „Connected”)."""
         eid = alert.key.partition(":")[2]
@@ -193,12 +198,12 @@ class Guard:
         groups = self.group(push)
         if len(groups) == 1 and len(push) > 1:
             # Mai multe entități ale aceluiași dispozitiv / aceleiași integrări: un singur mesaj, pe nume.
-            (_, (label, alerts)), = groups.items()
+            (gkey, (label, alerts)), = groups.items()
             names = ", ".join(self.short_name(a, label) for a in alerts[:6])
             more = t("guard.and_more", n=len(alerts) - 6) if len(alerts) > 6 else ""
             await self.notifier.notify(t("guard.group_title", name=label),
                                        t("guard.group_msg", count=len(alerts), names=names, more=more),
-                                       "warning", key="guard_burst")
+                                       "warning", key="guard_burst", actions=self.ignore_action(gkey))
         elif len(push) > SUMMARY_AFTER or any(len(v[1]) > 1 for v in groups.values()):
             parts = [t("guard.group_count", name=label, count=len(alerts)) if len(alerts) > 1 else label
                      for label, alerts in groups.values()]
@@ -210,7 +215,9 @@ class Guard:
             for alert in push:
                 if time.time() - self.notifier.recently_resolved.get(alert.key, 0) < self.notifier.cooldown:
                     continue  # tocmai s-a rezolvat și a picat iar: nu insistăm
-                await self.notifier.notify(alert.title, alert.message, alert.level, key=alert.key)
+                gkey = next(iter(self.group([alert])), None)
+                await self.notifier.notify(alert.title, alert.message, alert.level, key=alert.key,
+                                           actions=self.ignore_action(gkey) if alert.key.startswith("unavailable:") else None)
         for key in list(self.notifier.active):
             if key.split(":", 1)[0] not in {"unavailable", "battery"}:
                 continue

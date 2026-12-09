@@ -68,3 +68,21 @@ def test_json_mode_option():
     from app.llm import LLM
     assert LLM({"backend": "openai", "openai_url": "http://x/v1"})._json_mode is True
     assert LLM({"backend": "openai", "openai_url": "http://x/v1", "json_mode": False})._json_mode is False
+
+
+def test_notes_sit_between_stable_devices_and_measurements():
+    import asyncio
+    sent = []
+
+    class LLM:
+        enabled, model = True, "m"
+        def budget_chars(self, share): return 100000
+        async def chat_json(self, messages, timeout=120):
+            sent.append(messages[0]["content"]); return {"reply": "ok"}, "ok"
+    states = {"light.hall": _st("off", "2026-11-01T10:00:00+00:00", "Hall"),
+              "sensor.power": _num("120", "2026-11-22T21:00:00+00:00", "Power")}
+    a = Assistant(SimpleNamespace(states=states), LLM(), {})
+    a.extra_context = lambda: "- NOTE: 2 alerts"
+    asyncio.run(a.ask("q"))
+    s = sent[0]
+    assert s.index("light.hall") < s.index("NOTE: 2 alerts") < s.index("sensor.power")

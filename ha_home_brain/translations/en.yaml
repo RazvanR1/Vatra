@@ -175,6 +175,9 @@ configuration:
   weekly_report:
     name: Weekly report
     description: On Sunday evening (at the digest hour), one message with what Vatra learned, did and noticed during the week.
+  monthly_report:
+    name: "Monthly report"
+    description: "On the 1st of each month (at the digest hour): last month's electricity and gas cost next to the month before, the devices that used most, alerts and new automations."
   vacation:
     name: Vacation mode
     description: When everyone has been away for a while (or you turn it on in the panel), vacation days are left out of habit learning, small observations are muted, and motion or doors opening in the empty house are sent to your phone right away.

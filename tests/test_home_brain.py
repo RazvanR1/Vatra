@@ -763,3 +763,14 @@ async def test_ignore_device_silences_guard_unusual_and_cleanup(setup):
     assert not [d for d in brain.cleanup.dead_now() if d["device_id"] == "dev1"]
     brain.unignore_device("device:dev1")
     assert not brain.guard.ignored("switch.sous_vide")
+
+
+async def test_ignore_from_phone_notification(setup):
+    fake, brain = setup
+    brain.context.load([{"entity_id": "media_player.echo", "device_id": "dev9", "platform": "alexa"}],
+                       [{"id": "dev9", "name": "Echo Dot"}])
+    from app.guard import Guard
+    assert Guard.ignore_action("device:dev9") == [{"action": "VATRA_IGNORE|device:dev9", "title": "Ignoră dispozitivul"}]
+    await brain._notif_action({"data": {"action": "VATRA_IGNORE|device:dev9"}})
+    assert brain.guard.ignored("media_player.echo")
+    assert brain.store.get("ignored_devices") == [{"key": "device:dev9", "name": "Echo Dot"}]

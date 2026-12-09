@@ -116,7 +116,7 @@ ore (implicit 24) sau când apeși **Pornește modul vacanță** în tab-ul Acas
 
 ## Ignorarea unui dispozitiv
 Un dispozitiv scos din priză mai tot timpul (un sous-vide) sau pur și simplu capricios: apasă **Ignoră
-dispozitivul** la alerta lui din panou. Vatra oprește alertele de offline și neobișnuite și propunerile de
+dispozitivul** la alerta lui din panou sau direct din notificarea de pe telefon, când alerta e despre un singur dispozitiv. Vatra oprește alertele de offline și neobișnuite și propunerile de
 curățenie pentru tot dispozitivul. Dispozitivele ignorate apar în Configurare, de unde le poți include din
 nou. Pentru tipare, `guard.ignore` și `unusual.ignore` acceptă wildcard-uri, de ex. `"*sous_vide*"`.
 
@@ -152,6 +152,11 @@ exact perioada unei facturi – la prețul din **facturile tale reale**:
 Duminică, la ora rezumatului (`agents.digest_hour`), un singur mesaj: obiceiuri și automatizări noi, acțiuni (și
 anulări), alerte, observații, curățenie și zile de vacanță. Același rezumat apare în tab-ul Acasă, la
 **Săptămâna asta**. Se oprește cu `weekly_report: false`.
+
+## Raport lunar
+Pe 1 ale fiecărei luni (la ora rezumatului, `monthly_report`): curentul și gazul din luna trecută – kWh, m³ și lei,
+față de luna dinainte – dispozitivele care au consumat cel mai mult, alertele și automatizările noi. Apare și în
+tabul *Acasă*, cu „Trimite acum raportul lunar”.
 
 ## Curățenie
 

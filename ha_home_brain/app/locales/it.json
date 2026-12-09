@@ -236,7 +236,19 @@
     "mqtt.cost_month": "Costo di questo mese",
     "mqtt.cost_estimate": "Stima del costo di questo mese",
     "mqtt.price_kwh": "Prezzo elettricità",
-    "mqtt.price_gas": "Prezzo gas"
+    "mqtt.price_gas": "Prezzo gas",
+    "jarvis.measures": "Misure (cambiano spesso):",
+    "btn.ignore_dev": "Ignora questo dispositivo",
+    "month.title": "Vatra – {month}",
+    "month.sent": "Report mensile di {month} inviato.",
+    "month.el": "Elettricità: {kwh} kWh misurati, {lei} lei.",
+    "month.vs": "({pct}% rispetto al mese precedente)",
+    "month.top": "Ha consumato di più: {top}.",
+    "month.gas": "Gas: {m3} m³, ~{lei} lei.",
+    "month.gas_billed": "E·ON ha fatturato {lei} lei.",
+    "month.total": "Energia totale: ~{lei} lei.",
+    "month.alerts": "{n} nuovi avvisi, {fixed} risolti.",
+    "month.habits": "{found} abitudini trovate, {created} automazioni create."
   },
   "panel": {
     "nav.home": "Casa",
@@ -426,6 +438,8 @@
     "q.ignore_dev": "Ignorare {name}? Niente più avvisi di offline o insoliti e nessuna proposta di pulizia per lui. Puoi annullare in Configurazione.",
     "su.ignored": "Dispositivi ignorati",
     "su.ignored_p": "Niente avvisi di offline o insoliti e nessuna proposta di pulizia per questi.",
-    "c.estimate": "Stima per il mese intero: {el} elettricità + {gas} gas = <b>{total}</b>."
+    "c.estimate": "Stima per il mese intero: {el} elettricità + {gas} gas = <b>{total}</b>.",
+    "h.monthly": "Mese scorso",
+    "m.send": "Invia ora il report mensile"
   }
 }

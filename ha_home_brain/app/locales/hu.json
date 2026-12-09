@@ -235,7 +235,19 @@
     "mqtt.cost_month": "Havi költség",
     "mqtt.cost_estimate": "Havi költségbecslés",
     "mqtt.price_kwh": "Áramár",
-    "mqtt.price_gas": "Gázár"
+    "mqtt.price_gas": "Gázár",
+    "jarvis.measures": "Mérések (gyakran változnak):",
+    "btn.ignore_dev": "Eszköz figyelmen kívül hagyása",
+    "month.title": "Vatra – {month}",
+    "month.sent": "A(z) {month} havi jelentés elküldve.",
+    "month.el": "Áram: {kwh} kWh mérve, {lei} lei.",
+    "month.vs": "({pct}% az előző hónaphoz képest)",
+    "month.top": "A legtöbbet fogyasztotta: {top}.",
+    "month.gas": "Gáz: {m3} m³, ~{lei} lei.",
+    "month.gas_billed": "Az E·ON {lei} lei-t számlázott.",
+    "month.total": "Energia összesen: ~{lei} lei.",
+    "month.alerts": "{n} új riasztás, {fixed} megoldva.",
+    "month.habits": "{found} szokás találva, {created} automatizmus létrehozva."
   },
   "panel": {
     "nav.home": "Kezdőlap",
@@ -425,6 +437,8 @@
     "q.ignore_dev": "Figyelmen kívül hagyod: {name}? Nem lesz rá több offline vagy szokatlan riasztás, sem takarítási javaslat. A Beállításban visszavonhatod.",
     "su.ignored": "Figyelmen kívül hagyott eszközök",
     "su.ignored_p": "Ezekre nincs offline vagy szokatlan riasztás és takarítási javaslat.",
-    "c.estimate": "Becslés az egész hónapra: {el} áram + {gas} gáz = <b>{total}</b>."
+    "c.estimate": "Becslés az egész hónapra: {el} áram + {gas} gáz = <b>{total}</b>.",
+    "h.monthly": "Előző hónap",
+    "m.send": "Havi jelentés küldése most"
   }
 }

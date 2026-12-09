@@ -175,6 +175,9 @@ configuration:
   weekly_report:
     name: Raport săptămânal
     description: Duminică seara (la ora rezumatului), un mesaj cu ce a învățat, ce a făcut și ce a observat Vatra în săptămâna respectivă.
+  monthly_report:
+    name: "Raport lunar"
+    description: "Pe 1 ale fiecărei luni (la ora rezumatului): costul la curent și gaz din luna trecută față de luna dinainte, dispozitivele care au consumat cel mai mult, alertele și automatizările noi."
   vacation:
     name: Mod vacanță
     description: Când toată lumea e plecată de ceva vreme (sau îl pornești din panou), zilele de vacanță nu intră în învățarea obiceiurilor, observațiile mărunte tac, iar mișcarea sau ușile deschise în casa goală ajung imediat pe telefon.

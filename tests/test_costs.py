@@ -109,3 +109,33 @@ def test_month_estimate_scales_to_the_whole_month():
     assert m["kwh"] == 150.5 and m["kwh_estimate"] >= 150.5
     assert m["lei_estimate"] == round(m["kwh_estimate"] * 1.0, 2) or abs(m["lei_estimate"] - m["kwh_estimate"]) < 0.2
     assert "150.5 kWh" in c.summary_line() or "150.5" in c.summary_line()
+
+
+def test_monthly_report_compares_with_the_month_before():
+    from app.monthly import MonthlyReport, month_bounds
+    from app import i18n
+    i18n.set_language("en")
+    assert month_bounds(date(2026, 12, 9)) == (date(2026, 12, 1), date(2026, 12, 31))
+    assert month_bounds(date(2027, 2, 3)) == (date(2027, 2, 1), date(2027, 2, 28))
+
+    class HA(FakeHA):
+        async def ws(self, msg):
+            if msg["type"] == "recorder/statistic_during_period":
+                nov = msg["fixed_period"]["start_time"].startswith("2026-11")
+                return {"change": {"sensor.ac": 100.0 if nov else 80.0, "sensor.boiler": 20.0, "sensor.off": 0}[msg["statistic_id"]]}
+            return await super().ws(msg)
+
+    store = Store(invoices={"7": {**parse_invoice_text(HIDRO), "supplier": "H", "doc_id": 7, "price": 1.0}})
+    store["alerts_new:2026-11-03"], store["alerts_new:2026-11-20"], store["alerts_fixed:2026-11-21"] = 2, 1, 2
+    store["alerts_new:2026-12-01"] = 9                                       # December: not counted
+    store.items = lambda kind, *a, **k: []
+    brain = SimpleNamespace(store=store, tz=ZoneInfo("Europe/Bucharest"),
+                            costs=Costs(HA(), SimpleNamespace(enabled=False), store, ZoneInfo("Europe/Bucharest")))
+    r = asyncio.run(MonthlyReport(brain).build(date(2026, 12, 1)))
+    assert r["month"] == "2026-11"
+    assert r["stats"]["kwh"] == 120.0 and r["stats"]["kwh_prev"] == 100.0
+    assert r["lines"][0] == "Electricity: 120 kWh measured, 120 lei. (+20% vs the month before)"
+    assert "AC 100 lei" in r["lines"][1]
+    gas = next(x for x in r["lines"] if x.startswith("Gas:"))
+    assert gas.startswith("Gas: 111 m³") and "E·ON billed 266.31 lei" in gas
+    assert r["stats"]["alerts"] == 3 and r["stats"]["alerts_fixed"] == 2

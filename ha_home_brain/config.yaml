@@ -1,5 +1,5 @@
 name: Vatra
-version: "2.11.3"
+version: "2.12.0"
 slug: ha_home_brain
 description: Vatra – the local brain for Home Assistant
 url: https://github.com/RazvanR1/Vatra
@@ -85,6 +85,7 @@ options:
     allow_actions: false
   mqtt_entities: true
   weekly_report: true
+  monthly_report: true
   vacation:
     auto: true
     away_hours: 24
@@ -192,6 +193,7 @@ schema:
     allow_actions: bool
   mqtt_entities: bool
   weekly_report: bool
+  monthly_report: bool?
   vacation:
     auto: bool
     away_hours: float(6,240)

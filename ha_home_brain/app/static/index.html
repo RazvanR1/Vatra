@@ -64,7 +64,19 @@
   details.item summary { cursor:pointer; } details.item > .item { margin:8px 0 0 12px; }
   .notice { border:1px solid var(--accent); border-radius:12px; padding:12px 14px; margin-bottom:14px; display:flex; gap:10px; align-items:center; flex-wrap:wrap; }
   #overlay { position:fixed; inset:0; background:rgba(10,12,15,.85); display:none; align-items:center; justify-content:center; z-index:5; font-size:17px; }
-  @media (max-width:640px) { #sub { display:none; } #meta { font-size:12px; } }
+  nav { scrollbar-width:none; -webkit-overflow-scrolling:touch; } nav::-webkit-scrollbar { display:none; }
+  @media (max-width:640px) {
+    #sub { display:none; } #meta { font-size:12px; }
+    .bar { padding:10px 12px 0; } nav { padding:4px 4px 0; } nav button { padding:8px 10px; }
+    main { padding:10px; } section { padding:12px; border-radius:10px; margin-bottom:10px; }
+    .grid { gap:10px; grid-template-columns:1fr; }
+    .stat { font-size:22px; } .stats { grid-template-columns:repeat(2,1fr); gap:10px; }
+    .msg { max-width:92%; } #log { height:60vh; }
+    button { padding:9px 12px; }                       /* bigger touch targets */
+    .row button { flex:1 1 auto; }
+    input[type=date] { width:100%; }
+    #c-presets button { flex:1 1 45%; }
+  }
   #lang { background:transparent; border:1px solid var(--line); color:var(--muted); padding:3px 8px; font-size:12px; }
 </style>
 </head>
@@ -95,6 +107,8 @@
       <section><h2 data-i18n="h.recent"></h2><div id="recent-ins"></div></section>
     </div>
     <section id="modes-s" hidden><h2 data-i18n="h.modes"></h2><div id="modes"></div></section>
+    <section id="monthly-s" hidden><h2 data-i18n="h.monthly"></h2><div id="monthly"></div>
+      <div class="row"><button class="ghost" onclick="post('api/monthly/send').then(r => toast(r.message))" data-i18n="m.send"></button></div></section>
     <section><h2 data-i18n="h.weekly"></h2><div id="weekly"></div>
       <div class="row"><button class="ghost" onclick="post('api/weekly/send').then(loadWeekly)" data-i18n="w.send"></button></div></section>
     <section><h2 data-i18n="h.rules"></h2><div id="rules"></div></section>
@@ -429,7 +443,14 @@ async function loadCosts(first) {
       ${i.url ? ` <a href="${esc(i.url)}" target="_blank">${T("c.open")}</a>` : ""}</div>`).join("") : empty(T(r.paperless ? "c.no_invoice" : "c.no_paperless"));
 }
 
+async function loadMonthly() {
+  const r = await get("api/monthly");
+  const rep = r.preview || {};
+  $("monthly-s").hidden = !(rep.lines || []).length;
+  $("monthly").innerHTML = `<small class="muted">${esc(rep.month || "")}</small>` + (rep.lines || []).map(x => `<div class="item">${esc(x)}</div>`).join("");
+}
 async function loadWeekly() {
+  loadMonthly().catch(() => {});
   const r = await get("api/weekly");
   const rep = r.preview || {};
   $("weekly").innerHTML = (rep.lines || []).length ? rep.lines.map(x => `<div class="item">${esc(x)}</div>`).join("") : empty(T("w.none"));

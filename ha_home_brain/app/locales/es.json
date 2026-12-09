@@ -235,7 +235,19 @@
     "mqtt.cost_month": "Coste este mes",
     "mqtt.cost_estimate": "Estimación de coste este mes",
     "mqtt.price_kwh": "Precio de la luz",
-    "mqtt.price_gas": "Precio del gas"
+    "mqtt.price_gas": "Precio del gas",
+    "jarvis.measures": "Mediciones (cambian a menudo):",
+    "btn.ignore_dev": "Ignorar este dispositivo",
+    "month.title": "Vatra – {month}",
+    "month.sent": "Informe mensual de {month} enviado.",
+    "month.el": "Luz: {kwh} kWh medidos, {lei} lei.",
+    "month.vs": "({pct}% respecto al mes anterior)",
+    "month.top": "Lo que más consumió: {top}.",
+    "month.gas": "Gas: {m3} m³, ~{lei} lei.",
+    "month.gas_billed": "E·ON facturó {lei} lei.",
+    "month.total": "Energía total: ~{lei} lei.",
+    "month.alerts": "{n} avisos nuevos, {fixed} resueltos.",
+    "month.habits": "{found} hábitos encontrados, {created} automatizaciones creadas."
   },
   "panel": {
     "nav.home": "Inicio",
@@ -425,6 +437,8 @@
     "q.ignore_dev": "¿Ignorar {name}? No habrá más avisos de desconexión o inusuales ni propuestas de limpieza. Puedes deshacerlo en Configuración.",
     "su.ignored": "Dispositivos ignorados",
     "su.ignored_p": "Sin avisos de desconexión o inusuales y sin propuestas de limpieza para estos.",
-    "c.estimate": "Estimación del mes completo: {el} luz + {gas} gas = <b>{total}</b>."
+    "c.estimate": "Estimación del mes completo: {el} luz + {gas} gas = <b>{total}</b>.",
+    "h.monthly": "Mes pasado",
+    "m.send": "Enviar ahora el informe mensual"
   }
 }

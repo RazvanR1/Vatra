@@ -175,6 +175,9 @@ configuration:
   weekly_report:
     name: Informe semanal
     description: El domingo por la tarde (a la hora del resumen), un mensaje con lo que Vatra ha aprendido, hecho y detectado durante la semana.
+  monthly_report:
+    name: "Informe mensual"
+    description: "El día 1 de cada mes (a la hora del resumen): el coste de luz y gas del mes pasado frente al anterior, los dispositivos que más consumieron, avisos y nuevas automatizaciones."
   vacation:
     name: Modo vacaciones
     description: Cuando todos llevan un tiempo fuera (o lo activas en el panel), los días de vacaciones no cuentan para el aprendizaje de hábitos, las observaciones menores se silencian y el movimiento o la apertura de puertas en la casa vacía se envían al momento a tu teléfono.

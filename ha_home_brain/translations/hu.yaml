@@ -175,6 +175,9 @@ configuration:
   weekly_report:
     name: Heti jelentés
     description: Vasárnap este (az összegzés órájában) egy üzenet arról, mit tanult, tett és vett észre a Vatra a héten.
+  monthly_report:
+    name: "Havi jelentés"
+    description: "Minden hónap 1-jén (az összefoglaló órájában): az előző havi áram- és gázköltség az azt megelőző hónaphoz képest, a legtöbbet fogyasztó eszközök, riasztások és új automatizmusok."
   vacation:
     name: Nyaralás mód
     description: Ha mindenki egy ideje távol van (vagy te bekapcsolod a panelben), a nyaralási napok kimaradnak a szokások tanulásából, az apró megfigyelések elnémulnak, az üres házban észlelt mozgás vagy ajtónyitás pedig azonnal a telefonodra megy.

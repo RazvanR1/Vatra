@@ -119,7 +119,7 @@ Vacation mode turns on by itself when **all people** (`learning.persons`) have b
 
 ## Ignoring a device
 A device that is unplugged most of the time (a sous-vide) or simply glitchy: press **Ignore this device**
-on its alert in the panel. Vatra stops offline and unusual alerts and clean-up proposals for the whole
+on its alert in the panel, or on the phone notification when the alert is about one device. Vatra stops offline and unusual alerts and clean-up proposals for the whole
 device. Ignored devices are listed in Setup, where you can include them again. For patterns, `guard.ignore`
 and `unusual.ignore` accept wildcards, e.g. `"*sous_vide*"`.
 
@@ -155,6 +155,11 @@ period of an invoice – at the price on your **real invoices**:
 On Sunday at the digest hour (`agents.digest_hour`), one message: new habits and automations, actions (and undos),
 alerts, observations, clean up and vacation days. The same summary is on the Home tab under **This week**.
 Turn it off with `weekly_report: false`.
+
+## Monthly report
+On the 1st of each month (at the digest hour, `monthly_report`): last month's electricity and gas – kWh, m³ and lei,
+next to the month before – the devices that used most, alerts and new automations. The *Home* tab shows it too,
+with "Send the monthly report now".
 
 ## Clean up
 

@@ -213,6 +213,13 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
         saved = brain.store.get("weekly_report")
         return J({"last": saved, "preview": brain.weekly.build()})
 
+    async def monthly_get(_req):
+        return J({"last": brain.store.get("monthly_report"), "preview": await brain.monthly.build()})
+
+    async def monthly_send(_req):
+        r = await brain.monthly.send()
+        return J({"ok": True, "message": t("month.sent", month=r["month"]), "report": r})
+
     async def weekly_send(_req):
         r = await brain.weekly.send()
         return J({"ok": True, "message": t("week.sent"), "report": r})
@@ -383,6 +390,8 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
     r.add_post("/api/conversation", conversation)
     r.add_get("/api/weekly", weekly_get)
     r.add_post("/api/weekly/send", weekly_send)
+    r.add_get("/api/monthly", monthly_get)
+    r.add_post("/api/monthly/send", monthly_send)
     if hasattr(brain, "store"):
         r.add_get("/api/modes", modes)
         r.add_get("/api/costs", costs)

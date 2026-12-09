@@ -58,6 +58,11 @@ class Assistant:
         return False
 
     def house_context(self) -> str:
+        stable, moving = self.house_parts()
+        return "\n".join(stable + moving)
+
+    def house_parts(self) -> tuple[list[str], list[str]]:
+        """(devices whose state rarely changes, measurements that move all the time) – each in a fixed order."""
         budget = self.llm.budget_chars(0.5)
         order = {"person": 0, "climate": 1, "light": 2, "binary_sensor": 3, "sensor": 4}
         items = sorted(((e, s) for e, s in self.ha.states.items() if self._relevant(e, s)),
@@ -76,8 +81,8 @@ class Assistant:
         # Prompt cache: every entity keeps a fixed position (by entity_id) and the ones whose value
         # moves all the time (measurements, thermostats) come last. Between two questions the text
         # only changes where a value changed – the long stable head is reused by the AI server.
-        lines = [line for _, _, line in sorted(picked)]
-        return "\n".join(lines)
+        picked.sort()
+        return [line for v, _, line in picked if not v], [line for v, _, line in picked if v]
 
     @staticmethod
     def _volatile(eid: str, st: dict) -> int:
@@ -96,20 +101,22 @@ class Assistant:
         if not self.enabled:
             return {"reply": t("jarvis.off"), "actions": []}
         self.last_ask = time.time()
-        ctx = ""
-        if self.extra_context:  # changes rarely: before the house state, to stay in the cached prefix
-            more = self.extra_context()
-            if more:
-                ctx = t("jarvis.observed") + "\n" + more[:2500] + "\n\n"
-        ctx += t("jarvis.state") + "\n" + self.house_context()
+        # Prompt cache: the request is ordered from what never changes to what changes all the time –
+        # instructions, devices that rarely change (fixed order), Vatra's notes (alerts, costs: change
+        # every few minutes), measurements, then the conversation and the question. The AI server reuses
+        # everything up to the first difference, so the long stable head is read only once.
+        stable, moving = self.house_parts()
+        ctx = t("jarvis.state") + "\n" + "\n".join(stable)
+        more = self.extra_context() if self.extra_context else ""
+        if more:
+            ctx += "\n\n" + t("jarvis.observed") + "\n" + more[:2500]
+        if moving:
+            ctx += "\n\n" + t("jarvis.measures") + "\n" + "\n".join(moving)
         system = t("jarvis.prompt", site=self.site or t("agent.default_site"))
-        self.last_prompt_chars = len(system) + len(ctx)
-        log.debug("Jarvis prompt: %d + %d characters", len(system), len(ctx))
         if voice:
             system += "\n\n" + t("jarvis.voice")
-        # Prompt cache: instructions, then Vatra's notes, then the house state (stable part first), all
-        # in the system message; the conversation history and the question come after. In a continuing
-        # chat the whole head stays the same, and only what changed in the house differs.
+        self.last_prompt_chars = len(system) + len(ctx)
+        log.debug("Jarvis prompt: %d + %d characters", len(system), len(ctx))
         messages = [{"role": "system", "content": system + "\n\n" + ctx},
                     *(history or [])[-6:],
                     {"role": "user", "content": question}]

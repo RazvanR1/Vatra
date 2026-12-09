@@ -178,6 +178,9 @@ configuration:
   weekly_report:
     name: Resoconto settimanale
     description: La domenica sera (all'ora del riepilogo), un messaggio con cosa Vatra ha imparato, fatto e notato nella settimana.
+  monthly_report:
+    name: "Report mensile"
+    description: "Il primo di ogni mese (all'ora del riepilogo): il costo di elettricità e gas del mese scorso rispetto al precedente, i dispositivi che hanno consumato di più, avvisi e nuove automazioni."
   vacation:
     name: Modalità vacanza
     description: Quando siete tutti fuori da un po' (o la attivi dal pannello), i giorni di vacanza restano fuori dall'apprendimento, le piccole osservazioni tacciono e movimento o porte aperte nella casa vuota arrivano subito al telefono.

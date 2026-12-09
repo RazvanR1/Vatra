@@ -236,7 +236,19 @@
     "mqtt.cost_month": "Cost this month",
     "mqtt.cost_estimate": "Cost estimate this month",
     "mqtt.price_kwh": "Electricity price",
-    "mqtt.price_gas": "Gas price"
+    "mqtt.price_gas": "Gas price",
+    "jarvis.measures": "Measurements (they change often):",
+    "btn.ignore_dev": "Ignore this device",
+    "month.title": "Vatra – {month}",
+    "month.sent": "Monthly report for {month} sent.",
+    "month.el": "Electricity: {kwh} kWh measured, {lei} lei.",
+    "month.vs": "({pct}% vs the month before)",
+    "month.top": "Used most: {top}.",
+    "month.gas": "Gas: {m3} m³, ~{lei} lei.",
+    "month.gas_billed": "E·ON billed {lei} lei.",
+    "month.total": "Total energy: ~{lei} lei.",
+    "month.alerts": "{n} new alerts, {fixed} fixed.",
+    "month.habits": "{found} habits found, {created} automations created."
   },
   "panel": {
     "nav.home": "Home",
@@ -426,6 +438,8 @@
     "q.ignore_dev": "Ignore {name}? No more offline or unusual alerts and no clean-up proposals for it. You can undo it in Setup.",
     "su.ignored": "Ignored devices",
     "su.ignored_p": "No offline or unusual alerts and no clean-up proposals for these.",
-    "c.estimate": "Estimate for the whole month: {el} electricity + {gas} gas = <b>{total}</b>."
+    "c.estimate": "Estimate for the whole month: {el} electricity + {gas} gas = <b>{total}</b>.",
+    "h.monthly": "Last month",
+    "m.send": "Send the monthly report now"
   }
 }
