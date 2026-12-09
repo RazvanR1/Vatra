@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "hassio_confirm": {
+        "title": "Vatra",
+        "description": "Aggiungere Jarvis dall'app Vatra come agente di conversazione? Poi scegli **Vatra Jarvis** in Impostazioni → Assistenti vocali."
+      },
+      "user": {
+        "title": "Vatra",
+        "description": "Di solito Vatra viene trovato da solo. Altrimenti copia indirizzo e codice dal pannello di Vatra → Configurazione → Voce (Assist).",
+        "data": {"host": "Indirizzo", "port": "Porta", "token": "Codice"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Vatra non risponde. L'app Vatra è in esecuzione?",
+      "invalid_auth": "Il codice non è corretto. Copialo di nuovo dal pannello di Vatra."
+    },
+    "abort": {"already_configured": "Vatra è già configurato."}
+  }
+}
