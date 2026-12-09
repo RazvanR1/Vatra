@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.12.1
+- EN: The monthly report compares electricity only for devices measured in both months (a meter added last month is not "+600%").
+- RO: Raportul lunar compară curentul doar pentru dispozitivele măsurate în ambele luni (un contor adăugat luna trecută nu mai înseamnă „+600%”).
+
 ## 2.12.0 – Monthly report, Italiano
 - EN: **Italian translation** – thanks @jokerigno (#7). **Monthly report** on the 1st: last month's electricity and gas (kWh, m³, lei) next to the month before, the devices that used most, alerts and new automations. **"Ignore this device" on the phone notification** when an offline alert is about one device. **Faster Jarvis on local AI servers:** Vatra's notes (alerts, costs) now sit after the devices that rarely change, so the cached head of the prompt is much longer (#3). **The panel works better on phones:** two-column date and preset buttons, bigger touch targets, no tab scrollbar.
 - RO: **Traducere în italiană** – mulțumiri @jokerigno (#7). **Raport lunar** pe 1 ale lunii: curentul și gazul din luna trecută (kWh, m³, lei) față de luna dinainte, dispozitivele care au consumat cel mai mult, alertele și automatizările noi. **„Ignoră dispozitivul” direct din notificarea de pe telefon** când alerta de offline e despre un singur dispozitiv. **Jarvis mai rapid pe serverele AI locale:** notițele Vatra (alerte, costuri) stau acum după dispozitivele care se schimbă rar, așa că partea din prompt păstrată în cache e mult mai lungă (#3). **Panoul merge mai bine pe telefon:** datele și butoanele pe două coloane, butoane mai mari, fără bara de derulare la taburi.

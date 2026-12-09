@@ -132,6 +132,16 @@ def test_monthly_report_compares_with_the_month_before():
     brain = SimpleNamespace(store=store, tz=ZoneInfo("Europe/Bucharest"),
                             costs=Costs(HA(), SimpleNamespace(enabled=False), store, ZoneInfo("Europe/Bucharest")))
     r = asyncio.run(MonthlyReport(brain).build(date(2026, 12, 1)))
+    # a meter that only exists since November is not compared
+    class NewMeter(HA):
+        async def ws(self, msg):
+            if msg["type"] == "recorder/statistic_during_period" and msg["statistic_id"] == "sensor.ac" \
+                    and not msg["fixed_period"]["start_time"].startswith("2026-11"):
+                return {"change": None}
+            return await super().ws(msg)
+    brain2 = SimpleNamespace(store=store, tz=brain.tz, costs=Costs(NewMeter(), SimpleNamespace(enabled=False), store, brain.tz))
+    r2 = asyncio.run(MonthlyReport(brain2).build(date(2026, 12, 1)))
+    assert "vs the month before" not in r2["lines"][0]
     assert r["month"] == "2026-11"
     assert r["stats"]["kwh"] == 120.0 and r["stats"]["kwh_prev"] == 100.0
     assert r["lines"][0] == "Electricity: 120 kWh measured, 120 lei. (+20% vs the month before)"

@@ -53,7 +53,12 @@ class MonthlyReport:
             prev = await costs.period(p_start, p_end)
             stats.update({"kwh": cur["kwh"], "lei": cur["lei"], "kwh_prev": prev["kwh"]})
             if cur["kwh"]:
-                change = pct(cur["kwh"], prev["kwh"])
+                # Only devices measured in both months: a meter added last month is not "+600%".
+                before = {d["entity_id"]: d["kwh"] for d in prev["devices"]}
+                common = [d for d in cur["devices"] if d["entity_id"] in before]
+                change = None
+                if common and sum(d["kwh"] for d in common) >= 0.6 * cur["kwh"]:
+                    change = pct(sum(d["kwh"] for d in common), sum(before[d["entity_id"]] for d in common))
                 lines.append(t("month.el", kwh=f"{cur['kwh']:.0f}",
                                lei=f"{cur['lei']:.0f}" if cur["lei"] is not None else "—")
                              + (" " + t("month.vs", pct=f"{change:+d}") if change is not None else ""))
