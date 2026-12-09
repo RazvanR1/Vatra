@@ -82,7 +82,7 @@
 </head>
 <body>
 <header>
-  <div class="bar"><span id="conn" class="dot"></span><h1>🔥 Vatra</h1><span id="sub" class="muted" style="font-size:13px">the local brain for Home Assistant</span><span id="meta"></span>
+  <div class="bar"><span id="conn" class="dot"></span><h1>🔥 Vatra</h1><span id="sub" class="muted" style="font-size:13px" data-i18n="subtitle"></span><span id="meta"></span>
     <select id="lang" title="Language"></select></div>
   <nav id="nav">
     <button data-t="home" class="on" data-i18n="nav.home"></button>
@@ -303,7 +303,7 @@ const subRow = (a, group) => {
   return `<div class="item ${esc(a.level)}">${esc(n)}<small>${when(a.time)}${a.entity_id ? ` · <a href="/history?entity_id=${encodeURIComponent(a.entity_id)}" target="_top">${esc(a.entity_id)}</a>` : ""}</small></div>`;
 };
 const alertRow = a => `<div class="item ${esc(a.level)}">${esc(a.title)}${a.entity_name && !(a.message||"").includes(a.entity_name) ? `: ${esc(a.entity_name)}` : ""}<small>${esc(a.message)}${a.message ? " · " : ""}${when(a.time)}${a.entity_id ? ` · <a href="/history?entity_id=${encodeURIComponent(a.entity_id)}" target="_top">${esc(a.entity_id)}</a>` : ""}</small></div>`;
-const insRow = i => `<div class="item ${esc(i.severity)}"><span class="chip">${esc(i.agent_name)}</span> ${esc(i.title)}<small>${esc(i.detail)}</small></div>`;
+const insRow = i => `<div class="item ${esc(i.severity)}">${i.agent_name ? `<span class="chip">${esc(i.agent_name)}</span> ` : ""}${esc(i.title)}<small>${esc(i.detail)}</small></div>`;
 
 window.ignoreDev = async b => {
   if (!confirm(T("q.ignore_dev", {name: b.dataset.name}))) return;

@@ -439,6 +439,7 @@
     "su.ignored_p": "Ezekre nincs offline vagy szokatlan riasztás és takarítási javaslat.",
     "c.estimate": "Becslés az egész hónapra: {el} áram + {gas} gáz = <b>{total}</b>.",
     "h.monthly": "Előző hónap",
-    "m.send": "Havi jelentés küldése most"
+    "m.send": "Havi jelentés küldése most",
+    "subtitle": "helyi agy a Home Assistanthez"
   }
 }

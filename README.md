@@ -1,7 +1,7 @@
 # 🔥 Vatra – the local brain for Home Assistant
 
 [![Open your Home Assistant instance and show the add app repository dialog with a specific repository URL pre-filled.](https://my.home-assistant.io/badges/supervisor_add_addon_repository.svg)](https://my.home-assistant.io/redirect/supervisor_add_addon_repository/?repository_url=https%3A%2F%2Fgithub.com%2FRazvanR1%2FVatra)
-![Version](https://img.shields.io/badge/version-2.12.1-blue)
+![Version](https://img.shields.io/badge/version-2.12.2-blue)
 ![Supports amd64](https://img.shields.io/badge/amd64-yes-green)
 ![Supports aarch64](https://img.shields.io/badge/aarch64-yes-green)
 ![Local only](https://img.shields.io/badge/cloud-none-success)
@@ -49,8 +49,10 @@ Everything runs on your hardware. The AI part (Ollama) is optional and only used
 | ![Approvals](docs/screenshots/approvals.png) | ![Habits](docs/screenshots/habits.png) |
 | **Unusual – three tiers, with context** | **Local AI agents** |
 | ![Unusual](docs/screenshots/unusual.png) | ![Agents](docs/screenshots/agents.png) |
-| **Setup guide – no YAML** | **On the phone** |
-| ![Setup](docs/screenshots/setup.png) | <img src="docs/screenshots/mobile-approvals.png" width="260" alt="Approvals on a phone"> |
+| **Real costs – per device, at your invoice price** | **Setup guide – no YAML** |
+| ![Costs](docs/screenshots/costs.png) | ![Setup](docs/screenshots/setup.png) |
+| **On the phone** | |
+| <img src="docs/screenshots/mobile-approvals.png" width="260" alt="Approvals on a phone"> | |
 
 <sub>Demo data. Everything you see runs locally in the add-on.</sub>
 

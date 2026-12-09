@@ -439,6 +439,7 @@
     "su.ignored_p": "Sin avisos de desconexión o inusuales y sin propuestas de limpieza para estos.",
     "c.estimate": "Estimación del mes completo: {el} luz + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Mes pasado",
-    "m.send": "Enviar ahora el informe mensual"
+    "m.send": "Enviar ahora el informe mensual",
+    "subtitle": "el cerebro local de Home Assistant"
   }
 }

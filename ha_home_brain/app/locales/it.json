@@ -440,6 +440,7 @@
     "su.ignored_p": "Niente avvisi di offline o insoliti e nessuna proposta di pulizia per questi.",
     "c.estimate": "Stima per il mese intero: {el} elettricità + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Mese scorso",
-    "m.send": "Invia ora il report mensile"
+    "m.send": "Invia ora il report mensile",
+    "subtitle": "il cervello locale per Home Assistant"
   }
 }

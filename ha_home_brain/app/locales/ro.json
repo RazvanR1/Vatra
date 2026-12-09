@@ -440,6 +440,7 @@
     "su.ignored_p": "Fără alerte de offline sau neobișnuite și fără propuneri de curățenie pentru acestea.",
     "c.estimate": "Estimare pentru toată luna: {el} curent + {gas} gaz = <b>{total}</b>.",
     "h.monthly": "Luna trecută",
-    "m.send": "Trimite acum raportul lunar"
+    "m.send": "Trimite acum raportul lunar",
+    "subtitle": "creierul local pentru Home Assistant"
   }
 }

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.12.2
+- EN: The panel's subtitle is translated; new screenshots in the README.
+- RO: Subtitlul panoului e tradus; capturi de ecran noi în README.
+
 ## 2.12.1
 - EN: The monthly report compares electricity only for devices measured in both months (a meter added last month is not "+600%").
 - RO: Raportul lunar compară curentul doar pentru dispozitivele măsurate în ambele luni (un contor adăugat luna trecută nu mai înseamnă „+600%”).

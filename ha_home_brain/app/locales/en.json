@@ -440,6 +440,7 @@
     "su.ignored_p": "No offline or unusual alerts and no clean-up proposals for these.",
     "c.estimate": "Estimate for the whole month: {el} electricity + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Last month",
-    "m.send": "Send the monthly report now"
+    "m.send": "Send the monthly report now",
+    "subtitle": "the local brain for Home Assistant"
   }
 }
