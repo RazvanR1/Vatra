@@ -86,3 +86,12 @@ def test_notes_sit_between_stable_devices_and_measurements():
     asyncio.run(a.ask("q"))
     s = sent[0]
     assert s.index("light.hall") < s.index("NOTE: 2 alerts") < s.index("sensor.power")
+
+
+def test_motion_and_timestamps_count_as_measurements():
+    v = Assistant._volatile
+    assert v("binary_sensor.hall_motion", {"state": "on", "attributes": {"device_class": "motion"}}) == 1
+    assert v("binary_sensor.front_door", {"state": "off", "attributes": {"device_class": "door"}}) == 0
+    assert v("sensor.phone_last_seen", {"state": "2026-12-10T08:12:00+00:00", "attributes": {"device_class": "timestamp"}}) == 1
+    assert v("sensor.washer_status", {"state": "idle", "attributes": {}}) == 0
+    assert v("device_tracker.phone", {"state": "home", "attributes": {}}) == 1

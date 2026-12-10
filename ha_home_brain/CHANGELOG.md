@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.12.3
+- EN: Motion / occupancy sensors, "last seen" timestamps and device trackers move to the end of Jarvis's prompt with the measurements – they change often and were cutting the cached head short (#3).
+- RO: Senzorii de mișcare / prezență, timestamp-urile „văzut ultima dată” și device tracker-ele trec la finalul prompt-ului lui Jarvis, la măsurători – se schimbă des și scurtau partea din cache (#3).
+
 ## 2.12.2
 - EN: The panel's subtitle is translated; new screenshots in the README.
 - RO: Subtitlul panoului e tradus; capturi de ecran noi în README.

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import fnmatch
+import re
 import time
 import logging
 
@@ -84,16 +85,27 @@ class Assistant:
         picked.sort()
         return [line for v, _, line in picked if not v], [line for v, _, line in picked if v]
 
-    @staticmethod
-    def _volatile(eid: str, st: dict) -> int:
+    FAST_BINARY = {"motion", "occupancy", "presence", "moving", "vibration", "sound", "light",
+                   "power", "running", "plug", "connectivity"}
+
+    @classmethod
+    def _volatile(cls, eid: str, st: dict) -> int:
+        """1 = changes often (goes after Vatra's notes, at the end of the prompt)."""
         domain = eid.split(".", 1)[0]
-        if domain in ("climate", "weather", "sun", "media_player", "water_heater"):
+        attrs = st.get("attributes", {})
+        if domain in ("climate", "weather", "sun", "media_player", "water_heater", "device_tracker",
+                      "timer", "counter", "vacuum", "lawn_mower", "event"):
             return 1
-        if domain in ("sensor", "number", "input_number"):
+        if domain == "binary_sensor" and attrs.get("device_class") in cls.FAST_BINARY:
+            return 1
+        if domain in ("sensor", "number", "input_number", "input_datetime", "input_text"):
+            state = str(st.get("state"))
+            if attrs.get("device_class") in ("timestamp", "date") or re.match(r"\d{4}-\d\d-\d\d", state):
+                return 1   # "last seen", "last motion"…
             try:
-                float(st.get("state"))
+                float(state)
                 return 1
-            except (TypeError, ValueError):
+            except ValueError:
                 return 0
         return 0
 
