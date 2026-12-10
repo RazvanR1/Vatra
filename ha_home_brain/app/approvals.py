@@ -35,6 +35,9 @@ class Guardrails:
         self.min_temp = float(cfg.get("min_temperature", 16))
         self.max_temp = float(cfg.get("max_temperature", 26))
         self.default_mode = cfg.get("autonomy", COPILOT)
+        # Areas Vatra only watches (an office, a second home): nothing there is ever changed by Vatra.
+        self.watch_only = {a.strip().lower() for a in cfg.get("watch_only_areas", []) or [] if isinstance(a, str) and a.strip()}
+        self.area_of = lambda _eid: ""
         self.overrides: dict[str, str] = {}
         for item in cfg.get("autonomy_overrides", []) or []:
             if ":" in item:
@@ -52,6 +55,9 @@ class Guardrails:
             return "blocked", t("safe.never", svc=f"{domain}.{service}")
         if entity_id and entity_id.split(".", 1)[0] != domain and domain not in ("homeassistant",):
             return "blocked", t("safe.domain")
+        area = self.area_of(entity_id) if entity_id else ""
+        if area and area.lower() in self.watch_only:
+            return "blocked", t("safe.area", area=area)
         for key in ("temperature", "target_temp_high", "target_temp_low"):
             if key in data:
                 try:

@@ -95,3 +95,9 @@ def test_motion_and_timestamps_count_as_measurements():
     assert v("sensor.phone_last_seen", {"state": "2026-12-10T08:12:00+00:00", "attributes": {"device_class": "timestamp"}}) == 1
     assert v("sensor.washer_status", {"state": "idle", "attributes": {}}) == 0
     assert v("device_tracker.phone", {"state": "home", "attributes": {}}) == 1
+
+
+def test_area_shows_next_to_the_name():
+    a = _assistant({"climate.centrala_2": {"state": "heat", "last_updated": "x", "attributes": {"friendly_name": "Centrală"}}})
+    a.context = SimpleNamespace(secondary=set(), area_of=lambda e: "Firmă", entity_area={"climate.centrala_2": "Firmă"})
+    assert "climate.centrala_2 | Centrală [Firmă] | heat" in a.house_context()

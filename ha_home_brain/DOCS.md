@@ -117,6 +117,12 @@ Vacation mode turns on by itself when **all people** (`learning.persons`) have b
 **I'm back** turns it off; it goes back to automatic as soon as someone is home. Also available as
 `binary_sensor.vatra_vacation` (MQTT).
 
+## Areas, and places Vatra only watches
+Jarvis and the agents see each device's Home Assistant area (`Boiler [Office]`). When a request names a place they
+act only there; when it could mean devices in different places and none is named, Jarvis asks instead of changing
+all of them. **Setup → 8** (or `safety.watch_only_areas`) lists areas Vatra only watches – an office, a second home:
+alerts keep working, but Vatra never changes anything there (no Jarvis commands, agent actions or habit automations).
+
 ## Ignoring a device
 A device that is unplugged most of the time (a sous-vide) or simply glitchy: press **Ignore this device**
 on its alert in the panel, or on the phone notification when the alert is about one device. Vatra stops offline and unusual alerts and clean-up proposals for the whole

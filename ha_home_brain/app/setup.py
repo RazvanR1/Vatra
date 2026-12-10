@@ -89,6 +89,8 @@ def merge(current: dict, patch: dict) -> dict:
         opts.setdefault("modes", {})["entities"] = patch["modes"]
     if "costs" in patch:
         opts.setdefault("costs", {}).update(patch["costs"])
+    if "watch_only_areas" in patch:
+        opts.setdefault("safety", {})["watch_only_areas"] = patch["watch_only_areas"]
     ai = patch.get("assistant") or {}
     if ai:
         a = opts.setdefault("assistant", {})
@@ -109,6 +111,8 @@ def clean(patch: dict) -> dict:
     if isinstance(patch.get("persons"), list):
         out["persons"] = [p.strip() for p in patch["persons"]
                           if isinstance(p, str) and p.strip().startswith("person.")]
+    if isinstance(patch.get("watch_only_areas"), list):
+        out["watch_only_areas"] = [a for a in patch["watch_only_areas"] if isinstance(a, str) and a.strip()][:30]
     if isinstance(patch.get("costs"), dict):
         c = {}
         url = patch["costs"].get("paperless_url")

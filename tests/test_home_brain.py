@@ -774,3 +774,18 @@ async def test_ignore_from_phone_notification(setup):
     await brain._notif_action({"data": {"action": "VATRA_IGNORE|device:dev9"}})
     assert brain.guard.ignored("media_player.echo")
     assert brain.store.get("ignored_devices") == [{"key": "device:dev9", "name": "Echo Dot"}]
+
+
+async def test_areas_in_prompt_and_watch_only_area_blocks_actions(setup):
+    fake, brain = setup
+    brain.context.load(
+        [{"entity_id": "climate.centrala", "device_id": "d1"}, {"entity_id": "climate.centrala_2", "device_id": "d2"},
+         {"entity_id": "light.birou", "area_id": "office"}],
+        [{"id": "d1", "name": "Centrală", "area_id": "home"}, {"id": "d2", "name": "Centrală", "area_id": "office"}],
+        [{"area_id": "home", "name": "Casă"}, {"area_id": "office", "name": "Firmă"}])
+    assert brain.context.area_of("climate.centrala") == "Casă"
+    assert brain.context.area_of("climate.centrala_2") == "Firmă" and brain.context.area_of("light.birou") == "Firmă"
+    brain.approvals.guard.watch_only = {"firmă"}
+    decision, why = brain.approvals.guard.evaluate("climate", "set_preset_mode", "climate.centrala_2", {"preset_mode": "comfort"})
+    assert decision == "blocked" and "Firmă" in why
+    assert brain.approvals.guard.evaluate("climate", "set_preset_mode", "climate.centrala", {"preset_mode": "comfort"})[0] != "blocked"

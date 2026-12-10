@@ -248,7 +248,9 @@
     "month.gas_billed": "E·ON billed {lei} lei.",
     "month.total": "Total energy: ~{lei} lei.",
     "month.alerts": "{n} new alerts, {fixed} fixed.",
-    "month.habits": "{found} habits found, {created} automations created."
+    "month.habits": "{found} habits found, {created} automations created.",
+    "jarvis.areas": "Devices show their area in [brackets]. When a request names a room or a place, act only on devices there. If it could mean devices in different places (e.g. home and office) and no place is named, ask which one – never change all of them.",
+    "safe.area": "{area} is watched only: Vatra never changes devices there"
   },
   "panel": {
     "nav.home": "Home",
@@ -441,6 +443,9 @@
     "c.estimate": "Estimate for the whole month: {el} electricity + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Last month",
     "m.send": "Send the monthly report now",
-    "subtitle": "the local brain for Home Assistant"
+    "subtitle": "the local brain for Home Assistant",
+    "su.areas": "Areas Vatra only watches (optional)",
+    "su.areas_p": "An office, a second home, a holiday house: Vatra still watches them and alerts you, but never changes anything there – no Jarvis commands, no agent actions, no habit automations.",
+    "su.none_area": "No areas defined in Home Assistant."
   }
 }

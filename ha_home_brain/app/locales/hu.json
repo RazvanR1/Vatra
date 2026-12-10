@@ -247,7 +247,9 @@
     "month.gas_billed": "Az E·ON {lei} lei-t számlázott.",
     "month.total": "Energia összesen: ~{lei} lei.",
     "month.alerts": "{n} új riasztás, {fixed} megoldva.",
-    "month.habits": "{found} szokás találva, {created} automatizmus létrehozva."
+    "month.habits": "{found} szokás találva, {created} automatizmus létrehozva.",
+    "jarvis.areas": "Az eszközök területe [zárójelben] látható. Ha egy kérés helyiséget vagy helyet nevez meg, csak az ottani eszközökön cselekedj. Ha különböző helyek eszközeire is vonatkozhat (pl. otthon és iroda), és nincs megnevezve hely, kérdezz rá – soha ne változtasd meg mindet.",
+    "safe.area": "{area} csak figyelt terület: a Vatra soha nem változtat az ottani eszközökön"
   },
   "panel": {
     "nav.home": "Kezdőlap",
@@ -440,6 +442,9 @@
     "c.estimate": "Becslés az egész hónapra: {el} áram + {gas} gáz = <b>{total}</b>.",
     "h.monthly": "Előző hónap",
     "m.send": "Havi jelentés küldése most",
-    "subtitle": "helyi agy a Home Assistanthez"
+    "subtitle": "helyi agy a Home Assistanthez",
+    "su.areas": "Csak figyelt területek (opcionális)",
+    "su.areas_p": "Iroda, második otthon, nyaraló: a Vatra továbbra is figyeli és riaszt, de semmit nem változtat ott – nincs Jarvis-parancs, ügynöki művelet vagy szokásból készült automatizmus.",
+    "su.none_area": "Nincsenek területek a Home Assistantben."
   }
 }

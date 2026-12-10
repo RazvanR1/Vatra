@@ -202,6 +202,8 @@
     <section><h2>7 · <span data-i18n="su.costs"></span></h2><p class="muted" style="margin-top:0" data-i18n="su.costs_p"></p>
       <label class="field"><span>Paperless URL</span><input id="su-pl-url" placeholder="http://192.168.1.200:8010"></label>
       <label class="field"><span>Paperless token</span><input id="su-pl-token" type="password" autocomplete="off"></label></section>
+    <section><h2>8 · <span data-i18n="su.areas"></span></h2><p class="muted" style="margin-top:0" data-i18n="su.areas_p"></p>
+      <div id="su-areas"></div></section>
     <section id="su-ign-s" hidden><h2 data-i18n="su.ignored"></h2><p class="muted" style="margin-top:0" data-i18n="su.ignored_p"></p><div id="su-ign"></div></section>
     <section><div class="row" style="margin:0"><button id="su-save" onclick="saveSetup()" data-i18n="su.save"></button>
       <button class="ghost" onclick="post('api/setup/dismiss').then(()=>{S.needs_setup=false;render();document.querySelector('[data-t=home]').click()})" data-i18n="su.later"></button></div>
@@ -459,7 +461,7 @@ async function loadWeekly() {
 // ---------- ghid de pornire ----------
 let SU = null;
 const checks = (id, items, sel, key, label, none) => $(id).innerHTML = items.length ? items.map(i => `<label class="opt">
-  <input type="checkbox" value="${esc(i[key])}" ${sel.includes(i[key]) ? "checked" : ""}><span>${esc(i[label])}<small> · ${esc(i[key])}</small></span>
+  <input type="checkbox" value="${esc(i[key])}" ${sel.includes(i[key]) ? "checked" : ""}><span>${esc(i[label])}${i[key] !== i[label] ? `<small> · ${esc(i[key])}</small>` : ""}</span>
   ${key === "service" ? `<button class="ghost" type="button" onclick="testNotify('${esc(i[key])}')">${T("su.test")}</button>` : ""}</label>`).join("") : empty(T(none));
 async function loadSetup() {
   SU = await get("api/setup");
@@ -476,6 +478,7 @@ async function loadSetup() {
   const modes = [...(d.modes || [])]; (o.modes || []).forEach(m => modes.some(x => x.entity_id === m) || modes.push({entity_id: m, name: m}));
   checks("su-modes", modes.map(m => ({...m, name: m.name + (m.options && m.options.length ? ` (${m.options.join(" / ")})` : "")})),
     o.modes || [], "entity_id", "name", "su.none_mode");
+  checks("su-areas", (d.areas || []).map(a => ({id: a, name: a})), o.watch_only_areas || [], "id", "name", "su.none_area");
   checks("su-persons", persons, fresh ? d.persons.map(p => p.entity_id) : o.persons, "entity_id", "name", "su.none_person");
   $("su-backend").value = a.backend || "ollama";
   $("su-url").value = (a.backend === "openai" ? a.openai_url : a.ollama_url) || "";
@@ -526,7 +529,7 @@ window.saveSetup = async () => {
   const ai = {backend: $("su-backend").value, model: $("su-model").value.trim(), num_ctx: $("su-ctx").value};
   ai[ol ? "ollama_url" : "openai_url"] = $("su-url").value.trim();
   if ($("su-key").value) ai.api_key = $("su-key").value;
-  const r = await post("api/setup/save", {options: {notify_services: collect("su-notify"), persons: collect("su-persons"), modes: collect("su-modes"),
+  const r = await post("api/setup/save", {options: {notify_services: collect("su-notify"), persons: collect("su-persons"), modes: collect("su-modes"), watch_only_areas: collect("su-areas"),
     site_context: $("su-site").value, language: $("su-lang").value, habits: $("su-habits").value, assistant: ai,
     costs: Object.assign({paperless_url: $("su-pl-url").value.trim()}, $("su-pl-token").value ? {paperless_token: $("su-pl-token").value} : {})}});
   if (!r.ok) return;

@@ -1,5 +1,5 @@
 name: Vatra
-version: "2.12.3"
+version: "2.13.0"
 slug: ha_home_brain
 description: Vatra – the local brain for Home Assistant
 url: https://github.com/RazvanR1/Vatra
@@ -72,6 +72,7 @@ options:
     min_temperature: 16
     max_temperature: 26
     actionable_notifications: true
+    watch_only_areas: []
   agents:
     agents:
       - climate
@@ -183,6 +184,8 @@ schema:
     min_temperature: float
     max_temperature: float
     actionable_notifications: bool
+    watch_only_areas:
+      - str?
   agents:
     agents:
       - list(climate|energy|security|server)

@@ -86,6 +86,7 @@ class Brain:
         self.assistant = Assistant(self.ha, self.llm, opts.get("assistant", {}), self.approvals,
                                    site, self.brain_summary)
         self.assistant.context = self.context
+        self.approvals.guard.area_of = self.context.area_of
         pause = 60 * float((opts.get("assistant") or {}).get("agents_pause_minutes", 10))
         self.agents.busy = lambda: time.time() - self.assistant.last_ask < pause
         self.approvals.on("action", self.approvals.handle_action)
@@ -140,7 +141,8 @@ class Brain:
         self.guard.learn_patterns(transitions)
         self.miner.skip_days = self.vacation.days()
         self.miner.ignore_users = await self._ignored_users()
-        self.miner.ignore_entities = set(self.store.get("habit_ignore", []))
+        self.miner.ignore_entities = set(self.store.get("habit_ignore", [])) | {
+            e for e, a in self.context.entity_area.items() if a.lower() in self.approvals.guard.watch_only}
         if self.habit_mode == "off":
             self._withdraw_habit_proposals()
             habits = []

@@ -150,6 +150,9 @@ configuration:
         name: Temperatură maximă
       actionable_notifications:
         name: Butoane în notificări
+      watch_only_areas:
+        name: "Zone doar urmărite"
+        description: "Zone din Home Assistant (de ex. Firmă) în care Vatra nu schimbă nimic – fără comenzi Jarvis, acțiuni ale agenților sau automatizări din obiceiuri. Alertele merg în continuare."
   agents:
     name: Agenți AI
     description: Agenți locali (Ollama) pentru climă, energie, securitate și server. Rulează doar când s-a schimbat ceva.

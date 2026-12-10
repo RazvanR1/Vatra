@@ -150,6 +150,9 @@ configuration:
         name: Maximális hőmérséklet
       actionable_notifications:
         name: Gombok az értesítésekben
+      watch_only_areas:
+        name: "Csak figyelt területek"
+        description: "Home Assistant területek (pl. Iroda), ahol a Vatra semmit nem változtat – nincs Jarvis-parancs, ügynöki művelet vagy szokás-automatizmus. A riasztások működnek."
   agents:
     name: AI ágensek
     description: Helyi ágensek (Ollama) a klímához, energiához, biztonsághoz és a szerverhez. Csak akkor futnak, ha változott valami.

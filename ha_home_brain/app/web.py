@@ -144,10 +144,12 @@ def build_app(brain, allowed_ips: set[str] | None = INGRESS_IPS) -> web.Applicat
                         "habits": brain.habit_mode,
                         "modes": (opts.get("modes") or {}).get("entities", []),
                         "paperless_url": (opts.get("costs") or {}).get("paperless_url", ""),
+                        "watch_only_areas": (opts.get("safety") or {}).get("watch_only_areas", []),
                         "paperless_token_set": bool((opts.get("costs") or {}).get("paperless_token")),
                         "site_context": opts.get("site_context", ""),
                         "assistant": {**ai, "has_key": has_key}},
-            "detected": await setup_mod.detect(brain.ha),
+            "detected": {**await setup_mod.detect(brain.ha),
+                         "areas": sorted(set(brain.context.areas.values()), key=str.lower)},
             "assist": {"token": assist_token(), "port": 8099,
                        "host": getattr(getattr(brain, "assist", None), "hostname", "") or ""},
         })

@@ -247,7 +247,9 @@
     "month.gas_billed": "E·ON facturó {lei} lei.",
     "month.total": "Energía total: ~{lei} lei.",
     "month.alerts": "{n} avisos nuevos, {fixed} resueltos.",
-    "month.habits": "{found} hábitos encontrados, {created} automatizaciones creadas."
+    "month.habits": "{found} hábitos encontrados, {created} automatizaciones creadas.",
+    "jarvis.areas": "Los dispositivos muestran su zona entre [corchetes]. Cuando una petición nombra una habitación o un lugar, actúa solo sobre los dispositivos de allí. Si podría referirse a dispositivos de lugares distintos (p. ej. casa y oficina) y no se nombra ninguno, pregunta cuál – nunca los cambies todos.",
+    "safe.area": "{area} solo se vigila: Vatra nunca cambia los dispositivos de allí"
   },
   "panel": {
     "nav.home": "Inicio",
@@ -440,6 +442,9 @@
     "c.estimate": "Estimación del mes completo: {el} luz + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Mes pasado",
     "m.send": "Enviar ahora el informe mensual",
-    "subtitle": "el cerebro local de Home Assistant"
+    "subtitle": "el cerebro local de Home Assistant",
+    "su.areas": "Zonas que Vatra solo vigila (opcional)",
+    "su.areas_p": "Una oficina, una segunda casa, una casa de vacaciones: Vatra las sigue vigilando y te avisa, pero nunca cambia nada allí – sin órdenes de Jarvis, acciones de agentes ni automatizaciones de hábitos.",
+    "su.none_area": "No hay zonas definidas en Home Assistant."
   }
 }

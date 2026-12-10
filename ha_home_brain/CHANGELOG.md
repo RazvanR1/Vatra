@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.13.0 – Areas
+- EN: Jarvis and the agents now see each device's area (`Boiler [Office]`): a request that names a place acts only there, and an ambiguous one ("set the boiler to comfort" with a boiler at home and one at the office) gets a question instead of changing both. New **areas Vatra only watches** (Setup → 8, `safety.watch_only_areas`): an office or a second home keeps its alerts, but Vatra never changes anything there – no Jarvis commands, agent actions or habit automations. Thanks for the feedback from the community!
+- RO: Jarvis și agenții văd acum zona fiecărui dispozitiv (`Centrală [Firmă]`): o cerere care numește un loc acționează doar acolo, iar una ambiguă („pune centrala pe confort”, cu o centrală acasă și una la firmă) primește o întrebare în loc să le schimbe pe amândouă. Nou: **zone doar urmărite** (Configurare → 8, `safety.watch_only_areas`): o firmă sau a doua casă își păstrează alertele, dar Vatra nu schimbă nimic acolo – fără comenzi Jarvis, acțiuni ale agenților sau automatizări din obiceiuri. Mulțumiri pentru feedback-ul din comunitate!
+
 ## 2.12.3
 - EN: Motion / occupancy sensors, "last seen" timestamps and device trackers move to the end of Jarvis's prompt with the measurements – they change often and were cutting the cached head short (#3).
 - RO: Senzorii de mișcare / prezență, timestamp-urile „văzut ultima dată” și device tracker-ele trec la finalul prompt-ului lui Jarvis, la măsurători – se schimbă des și scurtau partea din cache (#3).

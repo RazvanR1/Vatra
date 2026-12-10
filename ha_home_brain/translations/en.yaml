@@ -150,6 +150,9 @@ configuration:
         name: Maximum temperature
       actionable_notifications:
         name: Buttons in notifications
+      watch_only_areas:
+        name: "Areas Vatra only watches"
+        description: "Home Assistant areas (e.g. Office) where Vatra never changes anything – no Jarvis commands, agent actions or habit automations. Alerts still work."
   agents:
     name: AI agents
     description: Local agents (Ollama) for climate, energy, security and server. Run only when something changed.

@@ -74,7 +74,9 @@ class Assistant:
             extra = f" {a['unit_of_measurement']}" if "unit_of_measurement" in a else ""
             if eid.startswith("climate."):
                 extra = f" (target {a.get('temperature')}, current {a.get('current_temperature')})"
-            line = f"{eid} | {a.get('friendly_name', eid)} | {st.get('state')}{extra}"
+            area = self.context.area_of(eid) if self.context is not None and hasattr(self.context, "area_of") else ""
+            name = a.get("friendly_name", eid) + (f" [{area}]" if area else "")
+            line = f"{eid} | {name} | {st.get('state')}{extra}"
             if size + len(line) > budget:
                 break
             picked.append((self._volatile(eid, st), eid, line))
@@ -125,6 +127,8 @@ class Assistant:
         if moving:
             ctx += "\n\n" + t("jarvis.measures") + "\n" + "\n".join(moving)
         system = t("jarvis.prompt", site=self.site or t("agent.default_site"))
+        if self.context is not None and getattr(self.context, "entity_area", None):
+            system += "\n\n" + t("jarvis.areas")
         if voice:
             system += "\n\n" + t("jarvis.voice")
         self.last_prompt_chars = len(system) + len(ctx)

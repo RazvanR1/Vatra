@@ -248,7 +248,9 @@
     "month.gas_billed": "E·ON ha fatturato {lei} lei.",
     "month.total": "Energia totale: ~{lei} lei.",
     "month.alerts": "{n} nuovi avvisi, {fixed} risolti.",
-    "month.habits": "{found} abitudini trovate, {created} automazioni create."
+    "month.habits": "{found} abitudini trovate, {created} automazioni create.",
+    "jarvis.areas": "I dispositivi mostrano la loro area tra [parentesi]. Quando una richiesta nomina una stanza o un luogo, agisci solo sui dispositivi di lì. Se potrebbe riferirsi a dispositivi in luoghi diversi (es. casa e ufficio) e non viene nominato alcun luogo, chiedi quale – non cambiarli mai tutti.",
+    "safe.area": "{area} è solo osservata: Vatra non cambia mai i dispositivi lì"
   },
   "panel": {
     "nav.home": "Casa",
@@ -441,6 +443,9 @@
     "c.estimate": "Stima per il mese intero: {el} elettricità + {gas} gas = <b>{total}</b>.",
     "h.monthly": "Mese scorso",
     "m.send": "Invia ora il report mensile",
-    "subtitle": "il cervello locale per Home Assistant"
+    "subtitle": "il cervello locale per Home Assistant",
+    "su.areas": "Aree solo osservate (opzionale)",
+    "su.areas_p": "Un ufficio, una seconda casa, una casa vacanze: Vatra continua a osservarle e ad avvisarti, ma non cambia mai nulla lì – niente comandi Jarvis, azioni degli agenti o automazioni dalle abitudini.",
+    "su.none_area": "Nessuna area definita in Home Assistant."
   }
 }

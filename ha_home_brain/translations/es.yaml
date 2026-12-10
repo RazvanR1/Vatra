@@ -150,6 +150,9 @@ configuration:
         name: Temperatura máxima
       actionable_notifications:
         name: Botones en las notificaciones
+      watch_only_areas:
+        name: "Zonas que Vatra solo vigila"
+        description: "Zonas de Home Assistant (p. ej. Oficina) donde Vatra nunca cambia nada – sin órdenes de Jarvis, acciones de agentes ni automatizaciones de hábitos. Los avisos siguen funcionando."
   agents:
     name: Agentes de IA
     description: Agentes locales (Ollama) de clima, energía, seguridad y servidor. Solo se ejecutan cuando algo ha cambiado.

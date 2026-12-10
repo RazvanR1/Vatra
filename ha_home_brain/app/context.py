@@ -48,6 +48,8 @@ class HomeContext:
         self.device_name: dict[str, str] = {}
         self.ignored: set[str] = set()
         self.secondary: set[str] = set()   # diagnostic / config / hidden entities
+        self.entity_area: dict[str, str] = {}   # entity -> area name (its own area, else its device's)
+        self.areas: dict[str, str] = {}         # area_id -> name
 
     # ---------- registru ----------
     async def refresh(self) -> None:
@@ -62,9 +64,14 @@ class HomeContext:
         except Exception as err:  # noqa: BLE001
             log.debug("Could not read the device registry: %s", err)
             devices = []
-        self.load(entries or [], devices or [])
+        try:
+            areas = await self.ha.ws({"type": "config/area_registry/list"})
+        except Exception as err:  # noqa: BLE001
+            log.debug("Could not read the area registry: %s", err)
+            areas = []
+        self.load(entries or [], devices or [], areas or [])
 
-    def load(self, entries: list[dict], devices: list[dict] | None = None) -> None:
+    def load(self, entries: list[dict], devices: list[dict] | None = None, areas: list[dict] | None = None) -> None:
         self.entity_device.clear()
         self.entity_platform.clear()
         self.secondary = {e["entity_id"] for e in entries
@@ -80,6 +87,18 @@ class HomeContext:
         if devices is not None:
             self.device_name = {d["id"]: (d.get("name_by_user") or d.get("name") or "")
                                 for d in devices if d.get("id")}
+        if areas is not None:
+            self.areas = {a["area_id"]: a.get("name") or a["area_id"] for a in areas if a.get("area_id")}
+            dev_area = {d["id"]: d.get("area_id") for d in (devices or []) if d.get("id")}
+            self.entity_area = {}
+            for e in entries:
+                eid = e.get("entity_id")
+                aid = e.get("area_id") or dev_area.get(e.get("device_id"))
+                if eid and aid and aid in self.areas:
+                    self.entity_area[eid] = self.areas[aid]
+
+    def area_of(self, eid: str) -> str:
+        return self.entity_area.get(eid, "")
 
     # "Ignore this device": a sous-vide that is unplugged most of the time, a glitchy Echo…
     # self.ignored holds group keys: "device:<id>", "platform:<p>", "entity:<eid>"

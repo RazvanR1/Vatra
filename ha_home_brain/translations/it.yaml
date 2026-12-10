@@ -153,6 +153,9 @@ configuration:
         name: Temperatura massima
       actionable_notifications:
         name: Pulsanti nelle notifiche
+      watch_only_areas:
+        name: "Aree solo osservate"
+        description: "Aree di Home Assistant (es. Ufficio) dove Vatra non cambia mai nulla – niente comandi Jarvis, azioni degli agenti o automazioni dalle abitudini. Gli avvisi continuano a funzionare."
   agents:
     name: Agenti AI
     description: Agenti locali (Ollama) per clima, energia, sicurezza e server. Partono solo quando qualcosa è cambiato.

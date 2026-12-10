@@ -248,7 +248,9 @@
     "month.gas_billed": "E·ON a facturat {lei} lei.",
     "month.total": "Total energie: ~{lei} lei.",
     "month.alerts": "{n} alerte noi, {fixed} rezolvate.",
-    "month.habits": "{found} obiceiuri găsite, {created} automatizări create."
+    "month.habits": "{found} obiceiuri găsite, {created} automatizări create.",
+    "jarvis.areas": "Dispozitivele au zona între [paranteze]. Când o cerere numește o cameră sau un loc, acționezi doar pe dispozitivele de acolo. Dacă cererea s-ar putea referi la dispozitive din locuri diferite (de ex. acasă și la firmă) și nu e numit niciun loc, întrebi care – nu le schimbi niciodată pe toate.",
+    "safe.area": "{area} e doar urmărită: Vatra nu schimbă niciodată dispozitivele de acolo"
   },
   "panel": {
     "nav.home": "Acasă",
@@ -441,6 +443,9 @@
     "c.estimate": "Estimare pentru toată luna: {el} curent + {gas} gaz = <b>{total}</b>.",
     "h.monthly": "Luna trecută",
     "m.send": "Trimite acum raportul lunar",
-    "subtitle": "creierul local pentru Home Assistant"
+    "subtitle": "creierul local pentru Home Assistant",
+    "su.areas": "Zone doar urmărite (opțional)",
+    "su.areas_p": "O firmă, a doua casă, o casă de vacanță: Vatra le urmărește în continuare și te anunță, dar nu schimbă nimic acolo – fără comenzi Jarvis, acțiuni ale agenților sau automatizări din obiceiuri.",
+    "su.none_area": "Nu există zone definite în Home Assistant."
   }
 }

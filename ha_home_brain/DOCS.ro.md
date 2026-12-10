@@ -114,6 +114,13 @@ ore (implicit 24) sau când apeși **Pornește modul vacanță** în tab-ul Acas
 **M-am întors** îl oprește; revine la automat imediat ce ajunge cineva acasă. Există și ca
 `binary_sensor.vatra_vacation` (MQTT).
 
+## Zone și locuri doar urmărite
+Jarvis și agenții văd zona din Home Assistant a fiecărui dispozitiv (`Centrală [Firmă]`). Când o cerere numește un loc,
+acționează doar acolo; când s-ar putea referi la dispozitive din locuri diferite și nu e numit niciunul, Jarvis întreabă
+în loc să le schimbe pe toate. **Configurare → 8** (sau `safety.watch_only_areas`) are zonele pe care Vatra doar le
+urmărește – o firmă, a doua casă: alertele merg în continuare, dar Vatra nu schimbă nimic acolo (fără comenzi Jarvis,
+acțiuni ale agenților sau automatizări din obiceiuri).
+
 ## Ignorarea unui dispozitiv
 Un dispozitiv scos din priză mai tot timpul (un sous-vide) sau pur și simplu capricios: apasă **Ignoră
 dispozitivul** la alerta lui din panou sau direct din notificarea de pe telefon, când alerta e despre un singur dispozitiv. Vatra oprește alertele de offline și neobișnuite și propunerile de
