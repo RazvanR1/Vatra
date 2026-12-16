@@ -1,0 +1,20 @@
+{
+  "config": {
+    "step": {
+      "hassio_confirm": {
+        "title": "Vatra",
+        "description": "هل تريد إضافة Jarvis من تطبيق Vatra كوكيل محادثة؟ ثم اختر **Vatra Jarvis** من الإعدادات ← المساعدات الصوتية."
+      },
+      "user": {
+        "title": "Vatra",
+        "description": "عادةً ما يُعثر على Vatra تلقائيًا. وإن لم يحدث ذلك، فانسخ العنوان والرمز من لوحة Vatra ← الإعداد ← الصوت (Assist).",
+        "data": {"host": "العنوان", "port": "المنفذ", "token": "الرمز"}
+      }
+    },
+    "error": {
+      "cannot_connect": "Vatra لا يستجيب. هل تطبيق Vatra قيد التشغيل؟",
+      "invalid_auth": "الرمز غير صحيح. انسخه مرة أخرى من لوحة Vatra."
+    },
+    "abort": {"already_configured": "Vatra مُعدّ بالفعل."}
+  }
+}

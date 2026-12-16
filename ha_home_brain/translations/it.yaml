@@ -1,7 +1,7 @@
 configuration:
   language:
     name: Lingua
-    description: 'Lingua di notifiche, pannello (predefinita) e AI. auto = come Home Assistant se Vatra ha quella lingua, altrimenti inglese. Disponibili: English, Română, Magyar, Español, Italiano.'
+    description: 'Lingua di notifiche, pannello (predefinita) e AI. auto = come Home Assistant se Vatra ha quella lingua, altrimenti inglese. Disponibili: English, Română, Magyar, Español, Italiano, العربية.'
   log_level:
     name: Livello di log
   time_zone:
