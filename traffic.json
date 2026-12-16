@@ -239,6 +239,16 @@
    "timestamp": "2026-12-13T00:00:00Z",
    "count": 20,
    "uniques": 15
+  },
+  {
+   "timestamp": "2026-12-14T00:00:00Z",
+   "count": 13,
+   "uniques": 12
+  },
+  {
+   "timestamp": "2026-12-15T00:00:00Z",
+   "count": 21,
+   "uniques": 21
   }
  ],
  "views": [
@@ -481,23 +491,33 @@
    "timestamp": "2026-12-13T00:00:00Z",
    "count": 12,
    "uniques": 10
+  },
+  {
+   "timestamp": "2026-12-14T00:00:00Z",
+   "count": 15,
+   "uniques": 10
+  },
+  {
+   "timestamp": "2026-12-15T00:00:00Z",
+   "count": 8,
+   "uniques": 7
   }
  ],
  "referrers": [
   {
-   "referrer": "facebook.com",
-   "count": 65,
-   "uniques": 59
+   "referrer": "lm.facebook.com",
+   "count": 47,
+   "uniques": 42
   },
   {
-   "referrer": "lm.facebook.com",
-   "count": 63,
-   "uniques": 52
+   "referrer": "facebook.com",
+   "count": 45,
+   "uniques": 39
   },
   {
    "referrer": "l.facebook.com",
-   "count": 48,
-   "uniques": 42
+   "count": 33,
+   "uniques": 27
   },
   {
    "referrer": "Google",
@@ -506,13 +526,13 @@
   },
   {
    "referrer": "github.com",
-   "count": 17,
-   "uniques": 11
+   "count": 14,
+   "uniques": 9
   },
   {
    "referrer": "m.facebook.com",
-   "count": 4,
-   "uniques": 4
+   "count": 2,
+   "uniques": 2
   },
   {
    "referrer": "teams.public.onecdn.static.microsoft",
