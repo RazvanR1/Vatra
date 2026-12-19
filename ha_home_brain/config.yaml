@@ -125,7 +125,7 @@ options:
     extra_body: ""
     json_mode: true
 schema:
-  language: list(auto|en|ro|hu|es|it)
+  language: list(auto|en|ro|hu|es|it|de)
   log_level: list(debug|info|warning|error)
   time_zone: str
   site_context: str?
