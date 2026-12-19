@@ -31,7 +31,8 @@ def test_every_entry_has_english_and_romanian_with_same_placeholders():
 def test_resolve_auto_follows_ha_language():
     assert i18n.resolve("auto", "ro") == "ro"
     assert i18n.resolve("auto", "en-GB") == "en"
-    assert i18n.resolve("auto", "de") == "en"      # limbi fără traducere -> engleză
+    assert i18n.resolve("auto", "fr") == "en"      # limbi fără traducere -> engleză
+    assert i18n.resolve("auto", "de") == "de"
     assert i18n.resolve("auto", None) == "en"
     assert i18n.resolve("ro", "en") == "ro"        # opțiunea explicită câștigă
     assert i18n.resolve("en", "ro") == "en"
