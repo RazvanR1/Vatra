@@ -1,5 +1,9 @@
 # Changelog
 
+## 2.14.0 – Quieter alerts
+- EN: Alerts for something offline longer than `max_unavailable_hours` (default 24 h) now close by themselves, quietly (a removed device or a deleted container no longer stays as an alert forever). A dead device counts as **one** alert, not one per entity ("Pago is not responding (17 entities)"). New option `guard.ignored_integrations`: an integration whose entities never raise alerts (e.g. `portainer`).
+- RO: Alertele pentru ceva picat de mai mult de `max_unavailable_hours` (implicit 24 h) se închid acum singure, fără mesaj (un dispozitiv scos sau un container șters nu mai rămâne alertă la nesfârșit). Un dispozitiv mort contează ca **o singură** alertă, nu câte una pe entitate („Pago nu răspunde (17 entități)”). Opțiune nouă `guard.ignored_integrations`: o integrare ale cărei entități nu dau niciodată alerte (de ex. `portainer`).
+
 ## 2.13.0 – Areas
 - EN: Jarvis and the agents now see each device's area (`Boiler [Office]`): a request that names a place acts only there, and an ambiguous one ("set the boiler to comfort" with a boiler at home and one at the office) gets a question instead of changing both. New **areas Vatra only watches** (Setup → 8, `safety.watch_only_areas`): an office or a second home keeps its alerts, but Vatra never changes anything there – no Jarvis commands, agent actions or habit automations. Thanks for the feedback from the community!
 - RO: Jarvis și agenții văd acum zona fiecărui dispozitiv (`Centrală [Firmă]`): o cerere care numește un loc acționează doar acolo, iar una ambiguă („pune centrala pe confort”, cu o centrală acasă și una la firmă) primește o întrebare în loc să le schimbe pe amândouă. Nou: **zone doar urmărite** (Configurare → 8, `safety.watch_only_areas`): o firmă sau a doua casă își păstrează alertele, dar Vatra nu schimbă nimic acolo – fără comenzi Jarvis, acțiuni ale agenților sau automatizări din obiceiuri. Mulțumiri pentru feedback-ul din comunitate!
