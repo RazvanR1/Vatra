@@ -47,6 +47,7 @@ options:
     battery_threshold: 20
     interval_seconds: 60
     ignore: []
+    ignored_integrations: []
   learning:
     enabled: true
     persons: []
@@ -154,6 +155,8 @@ schema:
     battery_threshold: int(0,100)
     interval_seconds: int(10,)
     ignore:
+      - str
+    ignored_integrations:
       - str
   learning:
     enabled: bool

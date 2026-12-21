@@ -256,12 +256,13 @@ async def test_guard_burst_becomes_summary(setup):
     sent = [c for c in fake.calls if c["domain"] == "notify"]
     assert len(sent) == 1 and "6 entități" in sent[0]["service_data"]["message"]
     assert len(brain.notifier.active) == 6
-    # Peste 24h nu mai e în „found”, dar tot e picat -> alerta NU se închide fals.
+    # Peste max_unavailable_hours (24h) e „cunoscut”: alerta se închide singură,
+    # FĂRĂ mesajul „e din nou în regulă” (numărul de notificări rămâne 1).
     for s in brain.ha.states.values():
         s["last_changed"] = _ago(30)
     seen_ok(brain.guard, 30)
     await brain.guard.run_once()
-    assert len(brain.notifier.active) == 6
+    assert len(brain.notifier.active) == 0
     assert len([c for c in fake.calls if c["domain"] == "notify"]) == 1
 
 

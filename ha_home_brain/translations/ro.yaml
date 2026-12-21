@@ -78,6 +78,9 @@ configuration:
       ignore:
         name: Ignoră
         description: Modele de entități de ignorat, ex. sensor.*_linkquality
+      ignored_integrations:
+        name: Integrări ignorate
+        description: Integrări ale căror entități nu dau niciodată alerte, ex. portainer
   learning:
     name: Învățarea obiceiurilor
     description: Învață obiceiuri din ce fac oamenii și propune automatizări native.

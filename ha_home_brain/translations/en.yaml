@@ -78,6 +78,9 @@ configuration:
       ignore:
         name: Ignore
         description: Entity patterns to ignore, e.g. sensor.*_linkquality
+      ignored_integrations:
+        name: Ignored integrations
+        description: Integrations whose entities never raise alerts, e.g. portainer
   learning:
     name: Habit learning
     description: Learns habits from what people do and proposes native automations.

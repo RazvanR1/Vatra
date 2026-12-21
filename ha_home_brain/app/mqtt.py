@@ -62,6 +62,9 @@ def entity_configs(version: str) -> list[tuple[str, dict]]:
 def snapshot(brain) -> tuple[dict, dict]:
     """Starea curentă (pentru senzori) și atributele (lista alertelor)."""
     active = list(brain.notifier.active.values())
+    guard = getattr(brain, "guard", None)
+    if guard is not None and hasattr(guard, "by_device"):
+        active = guard.by_device(active)  # un dispozitiv picat = o alertă, nu câte una pe entitate
     faults = [a for a in active if a.tier in ("fault", "")]
     last = max(active, key=lambda a: a.time, default=None)
     state = {"alerts": len(active), "approvals": len(brain.approvals.pending()),

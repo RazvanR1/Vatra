@@ -56,6 +56,10 @@ class Brain:
         self.notifier = Notifier(self.ha, opts.get("notify_services", []), opts.get("ntfy_url", ""),
                                  cfg=ncfg, tz=self.tz, store=self.store)
         self.context = HomeContext(self.ha)
+        self.context.ignored_integrations = {
+            str(i).strip().lower() for i in opts.get("guard", {}).get("ignored_integrations", [])
+            if str(i).strip()
+        }
         self.guard = Guard(self.ha, self.notifier, opts.get("guard", {}), self.store, self.context)
         self.automations = Automations(self.ha, self.notifier, opts, self.store)
         self.recorder = Recorder(self.ha, self.store, opts.get("learning", {}))

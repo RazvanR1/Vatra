@@ -47,6 +47,7 @@ class HomeContext:
         self.entity_platform: dict[str, str] = {}
         self.device_name: dict[str, str] = {}
         self.ignored: set[str] = set()
+        self.ignored_integrations: set[str] = set()   # platforme/integrări excluse din alerte
         self.secondary: set[str] = set()   # diagnostic / config / hidden entities
         self.entity_area: dict[str, str] = {}   # entity -> area name (its own area, else its device's)
         self.areas: dict[str, str] = {}         # area_id -> name
@@ -103,6 +104,9 @@ class HomeContext:
     # "Ignore this device": a sous-vide that is unplugged most of the time, a glitchy Echo…
     # self.ignored holds group keys: "device:<id>", "platform:<p>", "entity:<eid>"
     def is_ignored(self, eid: str) -> bool:
+        # O integrare (platformă) ignorată în întregime exclude toate entitățile ei.
+        if self.ignored_integrations and self.entity_platform.get(eid, "").lower() in self.ignored_integrations:
+            return True
         return bool(self.ignored) and (self.group_of(eid)[0] in self.ignored or f"entity:{eid}" in self.ignored)
 
     def group_of(self, eid: str) -> tuple[str, str]:

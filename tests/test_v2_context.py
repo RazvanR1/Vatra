@@ -213,3 +213,64 @@ async def test_cooldown_after_resolve():
     await n.resolve("unavailable:x", "ok")
     await n.raise_alert(Alert("unavailable:x", "t", "m"))
     assert len(ha.calls) == 1
+
+
+# ---------- pasul 2: alerte care se închid singure, numărate pe dispozitiv, integrări ignorate ----------
+async def test_alert_down_longer_than_max_hours_closes_silently():
+    ha = HA([s("sensor.container_cpu", "unavailable", hours=30, friendly_name="Container CPU"),
+             s("switch.container", "unavailable", hours=30, friendly_name="Container")])
+    c = ctx_for(ha, {"x": ["sensor.container_cpu", "switch.container"]})
+    g, n = guard(ha, c)
+    from app.notify import Alert
+    n.active["unavailable:sensor.container_cpu"] = Alert(key="unavailable:sensor.container_cpu",
+                                                         title="t", message="m")
+    assert g.expired("unavailable:sensor.container_cpu")
+    assert not g.check()  # peste max_hours nu se mai raportează
+    await g.run_once()
+    assert "unavailable:sensor.container_cpu" not in n.active
+    assert ha.calls == []  # închisă fără „e din nou în regulă”
+
+
+def test_recent_alert_is_not_expired():
+    ha = HA([s("sensor.frigider_temp", "unavailable", hours=2)])
+    g, n = guard(ha, ctx_for(ha, {"f": ["sensor.frigider_temp"]}))
+    assert not g.expired("unavailable:sensor.frigider_temp")
+    assert not g.expired("battery:sensor.frigider_temp")
+
+
+async def test_dead_device_counts_as_one_alert():
+    from app.mqtt import snapshot
+
+    class Approvals:
+        def pending(self):
+            return []
+
+    ents = ["sensor.pago_a", "sensor.pago_b", "sensor.pago_c"]
+    ha = HA([s(e, "unavailable", friendly_name=f"Pago {e[-1]}") for e in ents]
+            + [s("sensor.baie_baterie", "3", device_class="battery", friendly_name="Baie baterie")])
+    c = ctx_for(ha, {"pago": ents})
+    c.device_name = {"pago": "Pago"}
+    g, n = guard(ha, c)
+    await g.run_once()
+    assert len(n.active) == 4  # intern rămân pe entitate (se închid una câte una)
+
+    class Brain:
+        pass
+    b = Brain()
+    b.notifier, b.guard, b.approvals = n, g, Approvals()
+    state, attrs = snapshot(b)
+    assert state["alerts"] == 2  # dispozitivul Pago + bateria
+    titles = [a["title"] for a in attrs["alerts"]]
+    assert any("Pago" in x for x in titles)
+
+
+def test_ignored_integration_gives_no_alert():
+    ha = HA([s("sensor.pago_a", "unavailable"), s("sensor.frigider_temp", "unavailable")])
+    c = HomeContext(ha)
+    c.load([{"entity_id": "sensor.pago_a", "device_id": "p", "platform": "pagoplateste"},
+            {"entity_id": "sensor.frigider_temp", "device_id": "f", "platform": "tuya"}])
+    c.ignored_integrations = {"pagoplateste"}
+    g, n = guard(ha, c)
+    found = g.check()
+    assert "unavailable:sensor.pago_a" not in found
+    assert "unavailable:sensor.frigider_temp" in found

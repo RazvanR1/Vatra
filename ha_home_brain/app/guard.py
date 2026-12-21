@@ -151,6 +151,41 @@ class Guard:
             out.setdefault(gkey, (label, []))[1].append(a)
         return out
 
+    def by_device(self, alerts: list) -> list:
+        """Alertele de indisponibilitate ale aceluiași dispozitiv devin una singură (pentru numărătoare
+        și pentru lista din panou). Celelalte alerte rămân cum sunt."""
+        out, groups = [], {}
+        for a in alerts:
+            if not a.key.startswith("unavailable:"):
+                out.append(a)
+                continue
+            eid = a.key.partition(":")[2]
+            if self.context is not None and hasattr(self.context, "group_of"):
+                gkey, label = self.context.group_of(eid)
+            else:
+                gkey, label = f"entity:{eid}", eid
+            if gkey not in groups:
+                groups[gkey] = (label, [])
+                out.append(gkey)
+            groups[gkey][1].append(a)
+        res = []
+        for x in out:
+            if not isinstance(x, str):
+                res.append(x)
+                continue
+            label, members = groups[x]
+            if len(members) == 1:
+                res.append(members[0])
+                continue
+            first = max(members, key=lambda a: a.time)
+            res.append(Alert(key=first.key, title=t("guard.group_title", name=label),
+                             message=t("guard.group_msg", count=len(members),
+                                       names=", ".join(self.short_name(a, label) for a in members[:6]),
+                                       more=t("guard.and_more", n=len(members) - 6) if len(members) > 6 else ""),
+                             level=first.level, tier=first.tier))
+            res[-1].time = first.time
+        return res
+
     @staticmethod
     def ignore_action(gkey: str | None) -> list | None:
         """'Ignore this device' button on the phone (handled by the brain: VATRA_IGNORE|<group key>)."""
@@ -174,6 +209,28 @@ class Guard:
             return t("guard.battery_msg", name=name, level=f"{level:.0f}" if level is not None else "?")
         return f"{name}: {st.get('state', '?')}."
 
+    def down_for(self, eid: str, now: datetime | None = None) -> float | None:
+        """De câte secunde e entitatea picată (None dacă nu e picată sau nu știm)."""
+        st = self.ha.states.get(eid) or {}
+        if st.get("state") not in self.bad_states:
+            return None
+        now = now or datetime.now(timezone.utc)
+        since = _parse(st.get("last_changed"))
+        seen_ok = self.last_ok.get(eid)
+        if self.store is not None and seen_ok:
+            since = max(since, datetime.fromtimestamp(seen_ok, timezone.utc)) if since \
+                else datetime.fromtimestamp(seen_ok, timezone.utc)
+        return (now - since).total_seconds() if since else None
+
+    def expired(self, key: str, now: datetime | None = None) -> bool:
+        """Alertă de indisponibilitate mai veche decât max_unavailable_hours: e „cunoscută”
+        (dispozitiv scos, container șters), nu o mai ținem activă la nesfârșit."""
+        kind, _, eid = key.partition(":")
+        if kind != "unavailable":
+            return False
+        age = self.down_for(eid, now)
+        return age is not None and age > self.max_hours * 3600
+
     def fixed(self, key: str) -> bool:
         """O alertă activă se închide doar când problema chiar a dispărut."""
         kind, _, eid = key.partition(":")
@@ -181,7 +238,15 @@ class Guard:
         if st is None:
             return True  # entitatea a fost ștearsă
         if kind == "unavailable":
-            return st.get("state") not in self.bad_states or self.classify_down(eid)[0] is None
+            if st.get("state") not in self.bad_states or self.classify_down(eid)[0] is None:
+                return True  # s-a reîntăinat sau nu e o defecțiune
+            # închide alerta veche: entitatea e picată de peste max_hours (check() nu mai o rapoartează)
+            since = _parse(st.get("last_changed"))
+            seen_ok = self.last_ok.get(eid)
+            if self.store is not None and since and seen_ok:
+                since = max(since, datetime.fromtimestamp(seen_ok, timezone.utc))
+            if since is not None and (datetime.now(timezone.utc) - since).total_seconds() > self.max_hours * 3600:
+                return True
         if kind == "battery":
             level = self.battery_level(eid, st)
             return level is None or level > self.battery_threshold
@@ -227,8 +292,9 @@ class Guard:
                 cur, fresh = self.notifier.active[key], found[key]
                 cur.title, cur.message, cur.tier = fresh.title, fresh.message, fresh.tier
                 continue
-            if self.ignored(eid):
-                # Entitatea a fost trecută între timp la „ignoră”: închidem alerta fără mesaj.
+            if self.ignored(eid) or self.expired(key):
+                # Trecută între timp la „ignoră”, sau picată de mai mult de max_unavailable_hours:
+                # închidem alerta fără mesaj (nu e „din nou în regulă”).
                 self.notifier.active.pop(key, None)
                 continue
             if self.fixed(key):
