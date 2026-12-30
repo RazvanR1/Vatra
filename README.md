@@ -8,6 +8,7 @@
 [![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5.svg)](https://hacs.xyz)
 [![Installs](https://img.shields.io/endpoint?url=https%3A%2F%2Fraw.githubusercontent.com%2FRazvanR1%2FVatra%2Fstats%2Fbadge-installs.json)](https://analytics.home-assistant.io/addons)
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/razvanr1)
+[![Revolut](https://img.shields.io/badge/Revolut-support-191C1F?logo=revolut&logoColor=white)](https://revolut.me/mirceah6ec)
 
 > 🌐 **Website and live demo: [razvanr1.github.io/Vatra](https://razvanr1.github.io/Vatra/)**
 
@@ -180,9 +181,10 @@ Code map: `ha.py` (HA client, origin tracking) · `recorder.py` + `store.py` (me
 
 ## Support
 
-Vatra is free and open source, built in my spare time. If it helps your home, you can buy me a coffee ☕ – it keeps the project going.
+Vatra is free and open source, built in my spare time. If it helps your home, you can buy me a coffee ☕ or send something via Revolut – it keeps the project going.
 
 <a href="https://buymeacoffee.com/razvanr1"><img src="https://img.buymeacoffee.com/button-api/?text=Buy%20me%20a%20coffee&emoji=%E2%98%95&slug=razvanr1&button_colour=FFDD00&font_colour=000000&font_family=Inter&outline_colour=000000&coffee_colour=ffffff" alt="Buy me a coffee" height="45"></a>
+<a href="https://revolut.me/mirceah6ec"><img src="https://img.shields.io/badge/Revolut-191C1F?style=for-the-badge&logo=revolut&logoColor=white" alt="Revolut" height="45"></a>
 
 ## License
 
@@ -206,4 +208,4 @@ pentru serverul AI (opțional), apoi **Salvează și repornește**. Fără YAML.
 Vatra vorbește română automat dacă Home Assistant e în română (opțiunea `language`).
 Documentația completă în română: [DOCS.ro.md](ha_home_brain/DOCS.ro.md).
 
-Dacă Vatra îți e de folos, mă poți susține cu o cafea: [buymeacoffee.com/razvanr1](https://buymeacoffee.com/razvanr1) ☕
+Dacă Vatra îți e de folos, mă poți susține cu o cafea: [buymeacoffee.com/razvanr1](https://buymeacoffee.com/razvanr1) ☕ sau prin Revolut: [revolut.me/mirceah6ec](https://revolut.me/mirceah6ec)
