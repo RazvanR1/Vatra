@@ -1,0 +1,249 @@
+configuration:
+  language:
+    name: Sprache
+    description: "Sprache der Benachrichtigungen, des Panels und der KI. auto = wie Home Assistant, wenn Vatra diese Sprache hat, sonst Englisch. Verfügbar: English, Română, Magyar, Español, Italiano, Deutsch."
+  log_level:
+    name: Protokollstufe
+  time_zone:
+    name: Zeitzone
+    description: IANA-Zeitzone für Gewohnheiten und Ruhezeiten, z. B. Europe/Berlin.
+  site_context:
+    name: Über dein Zuhause
+    description: Ein paar Sätze über dein Zuhause (wer dort wohnt, Tagesablauf, Heizung). Geht an die KI-Agenten und Jarvis.
+  notify_services:
+    name: Benachrichtigungsdienste
+    description: Wohin Warnungen und Freigabeanfragen gehen, z. B. notify.mobile_app_mein_handy. Knöpfe funktionieren mit mobile_app-Diensten.
+  ntfy_url:
+    name: ntfy-Topic-URL
+    description: Optional. Warnungen zusätzlich an dieses ntfy-Topic senden.
+  costs:
+    name: "Rechnungen und Kosten"
+    description: "Paperless-ngx-Verbindung zum Lesen deiner Versorger-Rechnungen (Einrichtung → 7)."
+    fields:
+      paperless_url:
+        name: "Paperless-URL"
+        description: "z. B. http://192.168.1.200:8010"
+      paperless_token:
+        name: "Paperless-API-Token"
+        description: "Paperless → Profil → API-Auth-Token."
+  modes:
+    name: "Zu beobachtende Modi"
+    description: "Deine eigenen Modus-Entitäten (input_select / select…), die Vatra beobachtet, ohne sie zu ändern: Zeit in jedem Modus, Warnung, wenn ein Modus ungewöhnlich oft wechselt oder ungewöhnlich lange dauert. Leichter im Panel auszuwählen (Einrichtung → 6)."
+    fields:
+      entities:
+        name: "Zu beobachtende Modi"
+        description: "Deine eigenen Modus-Entitäten (input_select / select…), die Vatra beobachtet, ohne sie zu ändern: Zeit in jedem Modus, Warnung, wenn ein Modus ungewöhnlich oft wechselt oder ungewöhnlich lange dauert. Leichter im Panel auszuwählen (Einrichtung → 6)."
+      alerts:
+        name: "Modus-Warnungen"
+        description: "Warnen, wenn ein Modus hin und her springt oder hängen bleibt."
+  notifications:
+    name: Benachrichtigungen
+    description: Wie viel Vatra ans Handy schreibt. Im Panel ist immer alles sichtbar.
+    fields:
+      mode:
+        name: Modus
+        description: "smart = Kritisches sofort, der Rest gesammelt; all = alles sofort (altes Verhalten); critical_only = nur Kritisches."
+      quiet_hours:
+        name: Ruhezeit
+        description: "z. B. 22-7. In diesem Zeitraum gehen nur kritische Warnungen raus; Freigaben warten bis zum Morgen."
+      max_per_day:
+        name: Sammelmeldungen pro Tag
+        description: Höchstzahl nicht kritischer Meldungen pro Tag. Darüber bleiben Warnungen im Panel.
+      batch_minutes:
+        name: Sammelabstand (Minuten)
+        description: Nicht kritische Warnungen werden gesammelt und höchstens so oft zusammen gesendet.
+      send_resolved:
+        name: Bei Behebung benachrichtigen
+        description: Auch „Erledigt“-Meldungen senden (standardmäßig aus, sie erscheinen nur im Panel).
+      cooldown_hours:
+        name: Wiederholungspause (Stunden)
+        description: Ein behobenes Problem, das wiederkommt, wird innerhalb dieser Zeit nicht erneut gesendet.
+  guard:
+    name: Wächter
+    description: Warnungen bei nicht verfügbaren Geräten und schwachen Batterien.
+    fields:
+      unavailable_minutes:
+        name: Nicht verfügbar seit (Minuten)
+        description: Warnen, nachdem ein Gerät so lange nicht verfügbar war.
+      max_unavailable_hours:
+        name: Ignorieren nach (Stunden)
+        description: Geräte, die länger ausgefallen sind, gelten als bekannt/entfernt und werden nicht gemeldet.
+      bad_states:
+        name: Schlechte Zustände
+        description: Zustände, die als Problem gelten („unknown“ bei Bedarf ergänzen).
+      battery_threshold:
+        name: Batterie schwach (%)
+      interval_seconds:
+        name: Prüfabstand (Sekunden)
+      ignore:
+        name: Ignorieren
+        description: Entitätsmuster, die ignoriert werden, z. B. sensor.*_linkquality
+  learning:
+    name: Gewohnheiten lernen
+    description: Lernt Gewohnheiten aus dem, was Menschen tun, und schlägt native Automationen vor.
+    fields:
+      enabled:
+        name: Aktiviert
+      persons:
+        name: Personen
+        description: person.*-Entitäten, genutzt für „nur wenn jemand zu Hause ist“ und Anwesenheitsprüfungen.
+      history_import_days:
+        name: Zu importierender Verlauf (Tage)
+        description: Wird beim ersten Start einmal importiert, damit das Lernen sofort beginnen kann.
+      min_support_days:
+        name: Mindestanzahl Tage
+        description: Eine Gewohnheit muss an mindestens so vielen Tagen vorkommen.
+      min_confidence:
+        name: Mindestsicherheit
+        description: Anteil der Tage, an denen die Gewohnheit vorkommen muss (0.6 = 60 %).
+      proposals:
+        name: Gewohnheitsvorschläge
+        description: "notify = starke Gewohnheiten gehen als Automationsvorschlag ans Handy; panel = sie erscheinen nur im Reiter Gewohnheiten; off = kein Gewohnheitslernen (für alle, die ihre Automationen selbst schreiben)."
+      ignore_users:
+        name: Benutzer ignorieren
+        description: Home-Assistant-Benutzer (Name oder ID), deren Aktionen keine Gewohnheiten sind – z. B. der Benutzer, mit dem sich ein KI-Agent, Node-RED oder ein Skript anmeldet. Systembenutzer werden immer ignoriert.
+      propose_automations:
+        name: Automationen vorschlagen (alt)
+        description: Ersetzt durch „Gewohnheitsvorschläge“; nur genutzt, wenn das nicht gesetzt ist.
+      max_proposals_per_day:
+        name: Vorschläge pro Tag
+  unusual:
+    name: Ungewöhnliche Aktivität
+    description: Lernt, was normal ist, und meldet, was es nicht ist. Keine Gerätelisten nötig.
+    fields:
+      range:
+        name: Abweichende Werte
+        description: Werte weit außerhalb dessen, was zu dieser Stunde normal ist.
+      silent:
+        name: Stumme Sensoren
+        description: Sensoren, die sich normalerweise jede Stunde ändern und plötzlich verstummen.
+      flapping:
+        name: Hin- und Herschalten
+        description: Geräte, die viel öfter als sonst an/aus schalten.
+      dwell:
+        name: Zu lange so gelassen
+        description: Türen, Lichter, Geräte, die viel länger als sonst in einem Zustand bleiben.
+      open_away:
+        name: Offen bei Abwesenheit
+        description: Türen/Fenster offen, während niemand zu Hause ist.
+      min_days:
+        name: Mindestanzahl Tage mit Daten
+      max_push_per_day:
+        name: Benachrichtigungen pro Tag
+        description: Obergrenze für kritische / bestätigte Fehlerbeobachtungen, die pro Tag ans Handy gehen.
+      ignore:
+        name: Ignorieren
+        description: Entitätsmuster, die ignoriert werden.
+  safety:
+    name: Sicherheit
+    description: Was Vatra selbst tun darf. Kritische Geräte brauchen immer eine Freigabe.
+    fields:
+      autonomy:
+        name: Eigenständigkeit
+        description: shadow = nur protokollieren, copilot = vorher fragen, autonomous = Sicheres selbst erledigen und Rückgängig anbieten.
+      autonomy_overrides:
+        name: Eigenständigkeit je Domäne
+        description: z. B. light:autonomous
+      min_temperature:
+        name: Mindesttemperatur
+      max_temperature:
+        name: Höchsttemperatur
+      actionable_notifications:
+        name: Knöpfe in Benachrichtigungen
+      watch_only_areas:
+        name: "Bereiche, die Vatra nur beobachtet"
+        description: "Home-Assistant-Bereiche (z. B. Büro), in denen Vatra nie etwas ändert – keine Jarvis-Befehle, Agenten-Aktionen oder Gewohnheits-Automationen. Warnungen funktionieren weiter."
+  agents:
+    name: KI-Agenten
+    description: Lokale Agenten (Ollama) für Klima, Energie, Sicherheit und Server. Laufen nur, wenn sich etwas geändert hat.
+    fields:
+      agents:
+        name: Agenten
+      agents_interval_hours:
+        name: Abstand (Stunden)
+      quiet_hours:
+        name: Ruhezeit
+        description: In diesem Zeitraum laufen keine aufwendigen Auswertungen, z. B. 23-7.
+      notify:
+        name: Benachrichtigungen
+        description: none, digest (eine Zusammenfassung pro Tag) oder critical.
+      digest_hour:
+        name: Uhrzeit der Zusammenfassung
+      allow_actions:
+        name: Aktionen erlauben
+        description: Agenten dürfen Geräteaktionen vorschlagen (immer mit Freigabe).
+  mqtt_entities:
+    name: Vatra-Entitäten in Home Assistant (MQTT)
+    description: Veröffentlicht Sensoren wie aktive Warnungen, offene Freigaben und „Problem“ über deinen MQTT-Broker (z. B. Mosquitto), für Dashboards und Automationen.
+  weekly_report:
+    name: Wochenbericht
+    description: Sonntagabend (zur Uhrzeit der Zusammenfassung) eine Nachricht mit dem, was Vatra in der Woche gelernt, getan und bemerkt hat.
+  monthly_report:
+    name: "Monatsbericht"
+    description: "Am 1. jedes Monats (zur Uhrzeit der Zusammenfassung): Strom- und Gaskosten des Vormonats im Vergleich zum Monat davor, die größten Verbraucher, Warnungen und neue Automationen."
+  vacation:
+    name: Urlaubsmodus
+    description: Sind alle eine Weile weg (oder schaltest du ihn im Panel ein), zählen Urlaubstage nicht zum Gewohnheitslernen, kleine Beobachtungen werden stummgeschaltet, und Bewegung oder öffnende Türen im leeren Haus gehen sofort ans Handy.
+    fields:
+      auto:
+        name: Automatisch
+        description: Schaltet sich selbst ein, wenn alle Personen lange genug weg sind.
+      away_hours:
+        name: Abwesend seit (Stunden)
+      security_alerts:
+        name: Warnung bei Bewegung / Türen während Abwesenheit
+  cleanup:
+    name: Aufräumen
+    description: Findet Geräte, deren Entitäten seit vielen Tagen keinen Wert haben (verkaufte Geräte, gelöschte Container), und bietet an, sie zu deaktivieren. Nichts wird gelöscht; Rückgängig aktiviert sie wieder.
+    fields:
+      enabled:
+        name: Aktiviert
+      days:
+        name: Tot seit (Tagen)
+        description: Ein Gerät wird nur vorgeschlagen, wenn keine seiner Entitäten in so vielen Tagen einen Wert hatte.
+      max_proposals:
+        name: Vorschläge pro Durchlauf
+  presence_camera:
+    name: Regel – Kameras nur bei Abwesenheit
+    description: Optionale feste Regel. Leer lassen, wenn du dafür schon eine Automation hast.
+  heating_ac_lock:
+    name: Regel – Heizkessel aus, solange die Klimaanlage heizt
+    description: Optionale feste Regel. Leer lassen, wenn du dafür schon eine Automation hast.
+  follow_thermostat:
+    name: Regel – Ventile folgen dem Thermostat
+    description: Optionale feste Regel. Leer lassen, wenn du dafür schon eine Automation hast.
+  assistant:
+    name: KI-Modell (Ollama oder OpenAI-kompatibel) und Jarvis
+    fields:
+      backend:
+        name: KI-Server-Typ
+        description: "ollama: native Ollama-API. openai: jeder OpenAI-kompatible Server (LM Studio, llama.cpp, vLLM, LocalAI…)."
+      ollama_url:
+        name: Ollama-URL
+        description: z. B. http://192.168.1.50:11434. Leer lassen, um die KI-Funktionen abzuschalten.
+      openai_url:
+        name: OpenAI-kompatible URL
+        description: Genutzt beim Typ openai, z. B. http://192.168.1.50:1234/v1 (LM Studio) oder http://IP:8080/v1 (llama.cpp).
+      api_key:
+        name: API-Schlüssel
+        description: Nur wenn dein Server einen braucht. Die meisten lokalen Server brauchen keinen.
+      model:
+        name: Modell
+        description: z. B. qwen3.5:9b
+      allowed_domains:
+        name: Domänen, die Jarvis steuern darf
+      max_entities:
+        name: Höchstzahl Entitäten im Kontext
+      num_ctx:
+        name: Kontextgröße
+        description: Gleich wie in deiner Ollama-Integration in HA halten, damit das Modell nicht neu geladen wird.
+      agents_pause_minutes:
+        name: "Agenten während eines Gesprächs pausieren (Min)"
+        description: "Hintergrund-Agenten warten so lange nach deiner letzten Frage an Jarvis, damit sie das Gespräch nicht aus dem Prompt-Cache des KI-Servers drängen. 0 = nie warten."
+      extra_body:
+        name: Zusätzliche Anfragefelder (JSON)
+        description: 'Nur für den OpenAI-kompatiblen Typ. Wird mit jeder Anfrage gesendet, z. B. {"chat_template_kwargs": {"enable_thinking": false}}, damit ein denkendes Modell (Qwen3) ohne vorheriges Nachdenken antwortet.'
+
+      json_mode:
+        name: "JSON-Antworten erzwingen"
+        description: "Sendet response_format=json_object (OpenAI-kompatible Server). Ausschalten, wenn dein Server seinen Prompt-Cache überspringt oder mit gelenkter Dekodierung scheitert – Vatra versteht auch einfache Antworten."
