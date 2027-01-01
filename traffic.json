@@ -324,6 +324,11 @@
    "timestamp": "2026-12-30T00:00:00Z",
    "count": 41,
    "uniques": 28
+  },
+  {
+   "timestamp": "2026-12-31T00:00:00Z",
+   "count": 23,
+   "uniques": 17
   }
  ],
  "views": [
@@ -651,28 +656,33 @@
    "timestamp": "2026-12-30T00:00:00Z",
    "count": 11,
    "uniques": 5
+  },
+  {
+   "timestamp": "2026-12-31T00:00:00Z",
+   "count": 8,
+   "uniques": 7
   }
  ],
  "referrers": [
   {
    "referrer": "github.com",
    "count": 20,
-   "uniques": 12
+   "uniques": 14
   },
   {
    "referrer": "l.facebook.com",
    "count": 18,
-   "uniques": 10
+   "uniques": 9
   },
   {
    "referrer": "razvanr1.github.io",
-   "count": 16,
-   "uniques": 10
+   "count": 11,
+   "uniques": 6
   },
   {
    "referrer": "Google",
-   "count": 13,
-   "uniques": 11
+   "count": 7,
+   "uniques": 7
   },
   {
    "referrer": "lm.facebook.com",
@@ -690,5 +700,5 @@
    "uniques": 1
   }
  ],
- "updated": "2026-12-31"
+ "updated": "2027-01-01"
 }
